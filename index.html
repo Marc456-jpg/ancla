@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ancla">
+<meta name="theme-color" content="#0f4c5c">
+<title>Ancla</title>
+<meta name="claude:search" content="App web de móvil para resistir tentaciones en el momento difícil. Pantalla de inicio con contador de días y un gran botón de ayuda que abre un modo rescate con respiración guiada, frases con imágenes, vídeos y retos al azar. Estilo de app de bienestar en tonos verde azulado y naranja.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f4faf9;--card:#fff;--ink:#0a2f38;--mute:#4b6266;--sea:#0f4c5c;--seaL:#0f4c5c;--chip:rgba(15,76,92,.08);--sun:#ff8a3d}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1d20;--card:#13292d;--ink:#e6f3f1;--mute:#9db7b4;--seaL:#5fb7ad;--chip:rgba(255,255,255,.08)}}
+:root[data-theme=light]{color-scheme:light;--bg:#f4faf9;--card:#fff;--ink:#0a2f38;--mute:#4b6266;--seaL:#0f4c5c;--chip:rgba(15,76,92,.08)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1d20;--card:#13292d;--ink:#e6f3f1;--mute:#9db7b4;--seaL:#5fb7ad;--chip:rgba(255,255,255,.08)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+.v{min-height:100%;display:none;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 16px) max(18px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 20px) max(18px,env(safe-area-inset-left,0px));max-width:560px;margin:auto}
+.v.on{display:flex}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px}
+header h1{font-size:28px;line-height:1.05;margin:0}
+.hero{background:linear-gradient(165deg,#1f6f7e,#0a2f38);color:#fff;border-radius:28px;padding:22px;position:relative;overflow:hidden;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;opacity:.9}
+.hero b{font-size:72px;line-height:1;position:relative}
+.hero span{position:relative;font-size:18px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.big{border:0;width:100%;min-height:60px;border-radius:30px;background:var(--sun);color:#fff;font-weight:700;font-size:19px;margin-top:14px}
+.big:disabled{opacity:.75}
+.alt{background:var(--sea)}
+.ghost{border:1px solid var(--chip);background:transparent;color:var(--ink);border-radius:24px;min-height:48px;width:100%;margin-top:10px;font-weight:500}
+.x{border:0;background:var(--chip);color:var(--ink);border-radius:22px;height:44px;padding:0 16px;font-weight:500}
+h2{font-size:24px;line-height:1.1;margin:6px 0 8px}
+h3{margin:0 0 4px;font-size:19px}
+p{margin:0 0 12px}
+.card{background:var(--card);border-radius:22px;padding:16px;margin-top:14px;box-shadow:0 6px 20px -12px rgba(10,47,56,.4)}
+textarea{width:100%;min-height:96px;border-radius:14px;border:1px solid var(--chip);padding:10px;font:16px Outfit,sans-serif;background:transparent;color:var(--ink);resize:vertical}
+.mute{color:var(--mute);font-size:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 -4px 8px;padding:2px 4px}
+.tabs button{flex:1 0 auto;border:0;border-radius:22px;padding:0 16px;height:44px;background:var(--chip);color:var(--ink);font-weight:500}
+.tabs button[aria-selected=true]{background:var(--sea);color:#fff}
+.pane{flex:1;display:flex;flex-direction:column}
+.breath{flex:1;display:grid;place-items:center;min-height:260px}
+.orb{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fd1c7,var(--sea));transition:transform 4s ease-in-out;display:grid;place-items:center;color:#fff;font-weight:500}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:0 -18px;padding-inline:18px;scroll-padding-inline:18px}
+.gal figure{flex:0 0 86%;scroll-snap-align:start;margin:0;border-radius:24px;overflow:hidden;position:relative;height:440px;max-height:62vh}
+.gal svg{display:block;width:100%;height:100%}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px;color:#fff;font-size:26px;font-weight:700;line-height:1.15;background:linear-gradient(transparent,rgba(10,47,56,.8))}
+.vid{display:flex;gap:12px;align-items:center}
+.play{flex:none;width:56px;height:56px;border-radius:16px;background:var(--sea);display:grid;place-items:center}
+a{color:var(--seaL)}
+.tip{border-left:4px solid var(--sun);padding-left:12px}
+@media(prefers-reduced-motion:reduce){.orb{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="v on" id="home" aria-label="Inicio">
+<header><h1>Ancla</h1><button class="x" id="info">Instalar</button></header>
+<div class="hero">
+<svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 Q100 30 200 62 T400 50 V120 H0Z" fill="#7fd1c7" opacity=".25"/><path d="M0 95 Q110 70 210 90 T400 82 V120 H0Z" fill="#7fd1c7" opacity=".4"/></svg>
+<b id="days">0</b><span id="dlabel">días firme</span>
+</div>
+<button class="big" id="help">Necesito ayuda ahora</button>
+<div class="card"><h3>Mis razones</h3><textarea id="why" aria-label="Mis razones"></textarea><p class="mute" style="margin:6px 0 0">Se guarda solo en este móvil.</p></div>
+<button class="ghost" id="reset">He caído, empiezo de nuevo</button>
+<div class="card" id="confirm" hidden><p>Una caída no borra lo que has aprendido. ¿Empezar hoy de nuevo?</p><button class="big alt" id="yes">Sí, empiezo de nuevo</button><button class="ghost" id="no">Cancelar</button></div>
+</section>
+
+<section class="v" id="rescue" aria-label="Modo rescate">
+<header><h1>Modo rescate</h1><button class="x" id="close">Cerrar</button></header>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="pane" id="pane"></div>
+</section>
+
+<section class="v" id="install" aria-label="Instalar">
+<header><h1>Ponla en tu iPhone</h1><button class="x" id="close2">Volver</button></header>
+<div class="card"><h3>Icono de la app</h3><p>En Safari, toca el botón de compartir (el cuadrado con la flecha hacia arriba) y elige «Añadir a pantalla de inicio».</p></div>
+<div class="card"><h3>Acceso directo al rescate</h3><p>Abre <a href="#rescate">este enlace al modo rescate</a> y añádelo también a la pantalla de inicio. Al tocarlo irás directo a la respiración, como haría un widget.</p></div>
+<p class="mute" style="margin-top:14px">Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const store={get(k,d){try{const v=localStorage.getItem('ancla-'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('ancla-'+k,JSON.stringify(v))}catch{}}};
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()};
+let start=store.get('start',null);
+if(start==null){start=today();store.set('start',start)}
+const days=()=>Math.max(0,Math.round((today()-start)/864e5));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+// Contenido: cambia aquí frases, retos y vídeos.
+const frases=[
+ ['#a6e3e9','#0f4c5c','La tentación sube como una ola y siempre baja.'],
+ ['#ffd59e','#3a4f7a','Cada «no» de hoy es libertad mañana.'],
+ ['#ffb36b','#2c5d6b','No eres tus impulsos. Eres lo que eliges.'],
+ ['#cfe9e4','#0a2f38','Quince minutos más y habrá pasado.']
+];
+const retos=[
+ ['20 flexiones','Ahora mismo, en el suelo. Cuenta en voz alta.'],
+ ['Agua fría','Lávate la cara con agua fría durante 30 segundos.'],
+ ['Sal a caminar','Diez minutos fuera de casa, sin el móvil en la mano.'],
+ ['Escribe a alguien','Manda un mensaje a tu persona de confianza: «Estoy en un mal momento».'],
+ ['Cambia de habitación','Ve a un sitio con más gente o más luz.'],
+ ['Momento de silencio','Dos minutos de reflexión u oración sobre la persona que quieres ser.'],
+ ['Ordena algo','Recoge tu mesa o tu cuarto durante cinco minutos.']
+];
+// Vídeos: [título, duración, enlace]. Vacío hasta que elijas los tuyos.
+const videos=[];
+
+const art=([a,b],i)=>`<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="300" height="400" fill="url(#g${i})"/><circle cx="${80+i*45}" cy="${120-i*10}" r="44" fill="#fff" opacity=".45"/><path d="M0 250 Q80 210 150 240 T300 228 V400 H0Z" fill="${b}" opacity=".5"/><path d="M0 290 Q90 260 170 285 T300 275 V400 H0Z" fill="${b}" opacity=".8"/></svg>`;
+
+const tabs=[['respira','Respira'],['mira','Mira'],['escucha','Escucha'],['actua','Actúa']];
+let cur='respira',timer=null,reto=null;
+const pick=()=>retos[Math.floor(Math.random()*retos.length)];
+
+const views={
+ respira:()=>`<h2>Respira conmigo</h2><p>Inhala cuando crezca, exhala cuando se encoja. Un minuto basta para bajar el impulso.</p><div class="breath"><div class="orb" id="orb">Listo</div></div><button class="big" id="go">Empezar 1 minuto</button>`,
+ mira:()=>`<h2>Recuerda por qué</h2><div class="gal">${frases.map((f,i)=>`<figure>${art(f,i)}<figcaption>${esc(f[2])}</figcaption></figure>`).join('')}</div><div class="card tip"><h3>Tus razones</h3><p style="margin:0">${esc(store.get('why','Quiero ser libre y estar presente con los míos.'))}</p></div>`,
+ escucha:()=>`<h2>Escucha algo que te ayude</h2>`+(videos.length?videos.map(v=>`<a class="card vid" href="${esc(v[2])}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="play"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M6 3l13 8-13 8z" fill="#fff"/></svg></div><div><h3>${esc(v[0])}</h3><span class="mute">${esc(v[1])}</span></div></a>`).join(''):`<div class="card"><p style="margin:0">Aún no hay vídeos. Pásame enlaces de charlas o testimonios que te ayuden y los pongo aquí.</p></div>`),
+ actua:()=>`<h2>Tu reto ahora</h2><div class="card"><h3>${esc(reto[0])}</h3><p style="margin:0">${esc(reto[1])}</p></div><div style="flex:1"></div><button class="big" id="done">Hecho, sigo firme</button><button class="ghost" id="other">Dame otro reto</button>`
+};
+
+function show(id){for(const s of document.querySelectorAll('.v'))s.classList.toggle('on',s.id===id);scrollTo(0,0)}
+function renderHome(){const d=days();$('days').textContent=d;$('dlabel').textContent=d===1?'día firme':'días firme';$('why').value=store.get('why','Quiero ser libre y estar presente con los míos.')}
+function render(){
+ clearInterval(timer);
+ $('tabs').innerHTML=tabs.map(([k,l])=>`<button role="tab" data-k="${k}" aria-selected="${k===cur}">${l}</button>`).join('');
+ $('pane').innerHTML=views[cur]();
+ if(cur==='respira')$('go').addEventListener('click',breathe);
+ if(cur==='actua'){
+  $('other').addEventListener('click',()=>{reto=pick();render()});
+  $('done').addEventListener('click',()=>{store.set('wins',store.get('wins',0)+1);$('pane').innerHTML='<h2>Bien hecho</h2><p>Has ganado esta. La próxima será más fácil.</p><button class="big alt" id="back">Volver al inicio</button>';$('back').addEventListener('click',goHome)});
+ }
+}
+function breathe(){
+ const orb=$('orb'),go=$('go');let t=60,inhale=true;go.disabled=true;
+ const step=()=>{orb.style.transform=inhale?'scale(2)':'scale(1)';orb.textContent=inhale?'Inhala':'Exhala';inhale=!inhale};
+ step();go.textContent='60 s';
+ timer=setInterval(()=>{t--;go.textContent=t+' s';if(t%4===0)step();if(t<=0){clearInterval(timer);orb.textContent='Bien';orb.style.transform='scale(1)';go.textContent='Repetir';go.disabled=false}},1000);
+}
+function openRescue(){cur='respira';reto=pick();render();show('rescue')}
+function goHome(){clearInterval(timer);if(location.hash)history.replaceState(null,'',location.pathname+location.search);renderHome();show('home')}
+
+$('tabs').addEventListener('click',e=>{const k=e.target.dataset.k;if(k){cur=k;render()}});
+$('help').addEventListener('click',openRescue);
+$('close').addEventListener('click',goHome);
+$('close2').addEventListener('click',goHome);
+$('info').addEventListener('click',()=>show('install'));
+$('why').addEventListener('input',e=>store.set('why',e.target.value));
+$('reset').addEventListener('click',()=>{$('confirm').hidden=false});
+$('no').addEventListener('click',()=>{$('confirm').hidden=true});
+$('yes').addEventListener('click',()=>{start=today();store.set('start',start);$('confirm').hidden=true;renderHome()});
+
+const route=()=>{if(location.hash==='#rescate')openRescue()};
+addEventListener('hashchange',route);
+renderHome();route();
+}
+</script>
+</body>
+</html>
