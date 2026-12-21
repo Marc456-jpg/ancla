@@ -64,13 +64,14 @@ a{color:var(--seaL)}
 <body>
 
 <section class="v on" id="home" aria-label="Inicio">
-<header><h1>Ancla</h1><button class="x" id="info">Instalar</button></header>
+<header><h1>Ancla</h1><button class="x" id="info">Ayuda</button></header>
 <div class="hero">
 <svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 Q100 30 200 62 T400 50 V120 H0Z" fill="#7fd1c7" opacity=".25"/><path d="M0 95 Q110 70 210 90 T400 82 V120 H0Z" fill="#7fd1c7" opacity=".4"/></svg>
 <b id="days">0</b><span id="dlabel">días firme</span>
 </div>
 <button class="big" id="help">Necesito ayuda ahora</button>
 <div class="card"><h3>Mis razones</h3><textarea id="why" aria-label="Mis razones"></textarea><p class="mute" style="margin:6px 0 0">Se guarda solo en este móvil.</p></div>
+<button class="ghost" id="fotosHome">Mis fotos</button>
 <button class="ghost" id="reset">He caído, empiezo de nuevo</button>
 <div class="card" id="confirm" hidden><p>Una caída no borra lo que has aprendido. ¿Empezar hoy de nuevo?</p><button class="big alt" id="yes">Sí, empiezo de nuevo</button><button class="ghost" id="no">Cancelar</button></div>
 </section>
@@ -85,7 +86,7 @@ a{color:var(--seaL)}
 <header><h1>Ponla en tu iPhone</h1><button class="x" id="close2">Volver</button></header>
 <div class="card"><h3>Icono de la app</h3><p>En Safari, toca el botón de compartir (el cuadrado con la flecha hacia arriba) y elige «Añadir a pantalla de inicio».</p></div>
 <div class="card"><h3>Acceso directo al rescate</h3><p>Abre <a href="#rescate">este enlace al modo rescate</a> y añádelo también a la pantalla de inicio. Al tocarlo irás directo a la respiración, como haría un widget.</p></div>
-<p class="mute" style="margin-top:14px">Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
+<p class="mute" style="margin-top:14px">Versión 3. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
 </section>
 
 <script>
@@ -134,7 +135,7 @@ const pick=()=>retos[Math.floor(Math.random()*retos.length)];
 
 const views={
  respira:()=>`<h2>Respira conmigo</h2><p>Inhala cuando crezca, exhala cuando se encoja. Un minuto basta para bajar el impulso.</p><div class="breath"><div class="orb" id="orb">Listo</div></div><button class="big" id="go">Empezar 1 minuto</button>`,
- mira:()=>`<h2>Recuerda por qué</h2><div class="gal" id="gal">${fotos.map((f,i)=>`<figure><img src="${f.src}" alt="Tu foto ${i+1}"><button class="del" data-del="${f.id}">Quitar</button></figure>`).join('')}${frases.map((f,i)=>`<figure>${art(f,i)}<figcaption>${esc(f[2])}</figcaption></figure>`).join('')}</div><label class="add">Añadir mis fotos<input type="file" id="pick" accept="image/*" multiple></label><p class="mute" style="margin-top:8px">Tus fotos se guardan solo en este móvil. Ilustraciones bonitas para guardar: <a href="https://www.patite.es" target="_blank" rel="noopener">patite.es</a> y <a href="https://x.com/patite3" target="_blank" rel="noopener">@patite3</a>.</p><div class="card tip"><h3>Tus razones</h3><p style="margin:0">${esc(store.get('why','Quiero ser libre y estar presente con los míos.'))}</p></div>`,
+ mira:()=>`<h2>Recuerda por qué</h2><label class="add">Añadir mis fotos<input type="file" id="pick" accept="image/*" multiple></label><div class="gal" id="gal" style="margin-top:12px">${fotos.map((f,i)=>`<figure><img src="${f.src}" alt="Tu foto ${i+1}"><button class="del" data-del="${f.id}">Quitar</button></figure>`).join('')}${frases.map((f,i)=>`<figure>${art(f,i)}<figcaption>${esc(f[2])}</figcaption></figure>`).join('')}</div><p class="mute" style="margin-top:8px">Tus fotos se guardan solo en este móvil. Ilustraciones bonitas para guardar: <a href="https://www.patite.es" target="_blank" rel="noopener">patite.es</a> y <a href="https://x.com/patite3" target="_blank" rel="noopener">@patite3</a>.</p><div class="card tip"><h3>Tus razones</h3><p style="margin:0">${esc(store.get('why','Quiero ser libre y estar presente con los míos.'))}</p></div>`,
  escucha:()=>`<h2>Escucha algo que te ayude</h2>`+(videos.length?videos.map(v=>`<a class="card vid" href="${esc(v[2])}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="play"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M6 3l13 8-13 8z" fill="#fff"/></svg></div><div><h3>${esc(v[0])}</h3><span class="mute">${esc(v[1])}</span></div></a>`).join(''):`<div class="card"><p style="margin:0">Aún no hay vídeos. Pásame enlaces de charlas o testimonios que te ayuden y los pongo aquí.</p></div>`),
  actua:()=>`<h2>Tu reto ahora</h2><div class="card"><h3>${esc(reto[0])}</h3><p style="margin:0">${esc(reto[1])}</p></div><div style="flex:1"></div><button class="big" id="done">Hecho, sigo firme</button><button class="ghost" id="other">Dame otro reto</button>`
 };
@@ -166,6 +167,7 @@ function goHome(){clearInterval(timer);if(location.hash)history.replaceState(nul
 
 $('tabs').addEventListener('click',e=>{const k=e.target.dataset.k;if(k){cur=k;render()}});
 $('help').addEventListener('click',openRescue);
+$('fotosHome').addEventListener('click',()=>{openRescue();cur='mira';render()});
 $('close').addEventListener('click',goHome);
 $('close2').addEventListener('click',goHome);
 $('info').addEventListener('click',()=>show('install'));
