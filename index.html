@@ -54,6 +54,8 @@ textarea{width:100%;min-height:96px;border-radius:14px;border:1px solid var(--ch
 .del{position:absolute;top:10px;right:10px;border:0;border-radius:20px;height:40px;padding:0 14px;background:rgba(0,0,0,.55);color:#fff;font-weight:500}
 .add{display:flex;align-items:center;justify-content:center;border:2px dashed var(--seaL);color:var(--seaL);border-radius:24px;min-height:56px;margin-top:12px;font-weight:700;cursor:pointer}
 .add input{position:absolute;width:1px;height:1px;opacity:0}
+.vbtn{border:0;background:transparent;color:inherit;padding:0;width:100%;margin-bottom:8px}
+.frame iframe{display:block;width:100%;height:56vw;max-height:300px;border:0;border-radius:14px;margin-bottom:8px}
 .vid{display:flex;gap:12px;align-items:center}
 .play{flex:none;width:56px;height:56px;border-radius:16px;background:var(--sea);display:grid;place-items:center}
 a{color:var(--seaL)}
@@ -86,7 +88,7 @@ a{color:var(--seaL)}
 <header><h1>Ponla en tu iPhone</h1><button class="x" id="close2">Volver</button></header>
 <div class="card"><h3>Icono de la app</h3><p>En Safari, toca el botón de compartir (el cuadrado con la flecha hacia arriba) y elige «Añadir a pantalla de inicio».</p></div>
 <div class="card"><h3>Acceso directo al rescate</h3><p>Abre <a href="#rescate">este enlace al modo rescate</a> y añádelo también a la pantalla de inicio. Al tocarlo irás directo a la respiración, como haría un widget.</p></div>
-<p class="mute" style="margin-top:14px">Versión 3. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
+<p class="mute" style="margin-top:14px">Versión 4. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
 </section>
 
 <script>
@@ -115,8 +117,12 @@ const retos=[
  ['Momento de silencio','Dos minutos de reflexión u oración sobre la persona que quieres ser.'],
  ['Ordena algo','Recoge tu mesa o tu cuarto durante cinco minutos.']
 ];
-// Vídeos: [título, duración, enlace]. Vacío hasta que elijas los tuyos.
-const videos=[];
+// Vídeos de YouTube: [título, autor, id del vídeo].
+const videos=[
+ ['Adicción y mentiras del porno','Rafa Lafuente','SGRAGa3iTL8'],
+ ['Cuando el sexo ya no vale nada','Rafa Lafuente','hfu28_7FBzk'],
+ ['Sexo, amor y pareja (Universidad de Navarra)','Rafa Lafuente','_fL1NUsSmFY']
+];
 
 const art=([a,b],i)=>`<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="300" height="400" fill="url(#g${i})"/><circle cx="${80+i*45}" cy="${120-i*10}" r="44" fill="#fff" opacity=".45"/><path d="M0 250 Q80 210 150 240 T300 228 V400 H0Z" fill="${b}" opacity=".5"/><path d="M0 290 Q90 260 170 285 T300 275 V400 H0Z" fill="${b}" opacity=".8"/></svg>`;
 
@@ -136,7 +142,7 @@ const pick=()=>retos[Math.floor(Math.random()*retos.length)];
 const views={
  respira:()=>`<h2>Respira conmigo</h2><p>Inhala cuando crezca, exhala cuando se encoja. Un minuto basta para bajar el impulso.</p><div class="breath"><div class="orb" id="orb">Listo</div></div><button class="big" id="go">Empezar 1 minuto</button>`,
  mira:()=>`<h2>Recuerda por qué</h2><label class="add">Añadir mis fotos<input type="file" id="pick" accept="image/*" multiple></label><div class="gal" id="gal" style="margin-top:12px">${fotos.map((f,i)=>`<figure><img src="${f.src}" alt="Tu foto ${i+1}"><button class="del" data-del="${f.id}">Quitar</button></figure>`).join('')}${frases.map((f,i)=>`<figure>${art(f,i)}<figcaption>${esc(f[2])}</figcaption></figure>`).join('')}</div><p class="mute" style="margin-top:8px">Tus fotos se guardan solo en este móvil. Ilustraciones bonitas para guardar: <a href="https://www.patite.es" target="_blank" rel="noopener">patite.es</a> y <a href="https://x.com/patite3" target="_blank" rel="noopener">@patite3</a>.</p><div class="card tip"><h3>Tus razones</h3><p style="margin:0">${esc(store.get('why','Quiero ser libre y estar presente con los míos.'))}</p></div>`,
- escucha:()=>`<h2>Escucha algo que te ayude</h2>`+(videos.length?videos.map(v=>`<a class="card vid" href="${esc(v[2])}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="play"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M6 3l13 8-13 8z" fill="#fff"/></svg></div><div><h3>${esc(v[0])}</h3><span class="mute">${esc(v[1])}</span></div></a>`).join(''):`<div class="card"><p style="margin:0">Aún no hay vídeos. Pásame enlaces de charlas o testimonios que te ayuden y los pongo aquí.</p></div>`),
+ escucha:()=>`<h2>Escucha algo que te ayude</h2>`+videos.map((v,i)=>`<div class="card"><button class="vid vbtn" data-v="${i}"><div class="play"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M6 3l13 8-13 8z" fill="#fff"/></svg></div><div style="text-align:left"><h3>${esc(v[0])}</h3><span class="mute">${esc(v[1])}</span></div></button><div class="frame" id="f${i}"></div><a class="mute" href="https://www.youtube.com/watch?v=${encodeURIComponent(v[2])}" target="_blank" rel="noopener">Abrir en YouTube</a></div>`).join(''),
  actua:()=>`<h2>Tu reto ahora</h2><div class="card"><h3>${esc(reto[0])}</h3><p style="margin:0">${esc(reto[1])}</p></div><div style="flex:1"></div><button class="big" id="done">Hecho, sigo firme</button><button class="ghost" id="other">Dame otro reto</button>`
 };
 
@@ -147,6 +153,7 @@ function render(){
  $('tabs').innerHTML=tabs.map(([k,l])=>`<button role="tab" data-k="${k}" aria-selected="${k===cur}">${l}</button>`).join('');
  $('pane').innerHTML=views[cur]();
  if(cur==='respira')$('go').addEventListener('click',breathe);
+ if(cur==='escucha')$('pane').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.vbtn');if(!b)return;const i=b.dataset.v,f=$('f'+i);if(!f.firstChild){const fr=document.createElement('iframe');fr.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(videos[i][2])+'?playsinline=1&rel=0';fr.title=videos[i][0];fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';fr.allowFullscreen=true;f.appendChild(fr)}});
  if(cur==='mira'){
   $('pick').addEventListener('change',e=>{const f=[...e.target.files];if(f.length)addFotos(f)});
   $('gal').addEventListener('click',e=>{const id=e.target.dataset&&e.target.dataset.del;if(id)tx('readwrite',st=>st.delete(Number(id))).then(loadFotos).then(render)});
