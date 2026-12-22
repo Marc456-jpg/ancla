@@ -91,7 +91,7 @@ a{color:var(--seaL)}
 <header><h1>Ponla en tu iPhone</h1><button class="x" id="close2">Volver</button></header>
 <div class="card"><h3>Icono de la app</h3><p>En Safari, toca el botón de compartir (el cuadrado con la flecha hacia arriba) y elige «Añadir a pantalla de inicio».</p></div>
 <div class="card"><h3>Acceso directo al rescate</h3><p>Abre <a href="#rescate">este enlace al modo rescate</a> y añádelo también a la pantalla de inicio. Al tocarlo irás directo al modo rescate, como haría un widget.</p></div>
-<p class="mute" style="margin-top:14px">Versión 6. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
+<p class="mute" style="margin-top:14px">Versión 7. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
 </section>
 
 <section class="v" id="ask" aria-label="Preguntas de fe y moral">
@@ -131,8 +131,10 @@ const retos=[
  ['Momento de silencio','Dos minutos de reflexión u oración sobre la persona que quieres ser.'],
  ['Ordena algo','Recoge tu mesa o tu cuarto durante cinco minutos.']
 ];
-// Vídeos de YouTube: [título, autor, id del vídeo].
+// Vídeos de YouTube: [título, autor, id del vídeo, segundo de inicio, segundo de fin].
+// Para un momento corto pon inicio y fin en segundos (minuto*60 + segundo).
 const videos=[
+ ['Momento 1 · 23:43 a 23:55','Rafa Lafuente · Adicción y mentiras del porno','SGRAGa3iTL8',1423,1435],
  ['Adicción y mentiras del porno','Rafa Lafuente','SGRAGa3iTL8'],
  ['Cuando el sexo ya no vale nada','Rafa Lafuente','hfu28_7FBzk'],
  ['Sexo, amor y pareja (Universidad de Navarra)','Rafa Lafuente','_fL1NUsSmFY']
