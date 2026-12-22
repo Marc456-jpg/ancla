@@ -54,6 +54,8 @@ textarea{width:100%;min-height:96px;border-radius:14px;border:1px solid var(--ch
 .del{position:absolute;top:10px;right:10px;border:0;border-radius:20px;height:40px;padding:0 14px;background:rgba(0,0,0,.55);color:#fff;font-weight:500}
 .add{display:flex;align-items:center;justify-content:center;border:2px dashed var(--seaL);color:var(--seaL);border-radius:24px;min-height:56px;margin-top:12px;font-weight:700;cursor:pointer}
 .add input{position:absolute;width:1px;height:1px;opacity:0}
+details.card summary{font-weight:700;font-size:18px;cursor:pointer;min-height:28px}
+details.card p{margin:10px 0 0}
 .vbtn{border:0;background:transparent;color:inherit;padding:0;width:100%;margin-bottom:8px}
 .frame iframe{display:block;width:100%;height:56vw;max-height:300px;border:0;border-radius:14px;margin-bottom:8px}
 .vid{display:flex;gap:12px;align-items:center}
@@ -74,6 +76,7 @@ a{color:var(--seaL)}
 <button class="big" id="help">Necesito ayuda ahora</button>
 <div class="card"><h3>Mis razones</h3><textarea id="why" aria-label="Mis razones"></textarea><p class="mute" style="margin:6px 0 0">Se guarda solo en este móvil.</p></div>
 <button class="ghost" id="fotosHome">Mis fotos</button>
+<button class="ghost" id="askHome">Preguntas de fe y moral</button>
 <button class="ghost" id="reset">He caído, empiezo de nuevo</button>
 <div class="card" id="confirm" hidden><p>Una caída no borra lo que has aprendido. ¿Empezar hoy de nuevo?</p><button class="big alt" id="yes">Sí, empiezo de nuevo</button><button class="ghost" id="no">Cancelar</button></div>
 </section>
@@ -88,7 +91,18 @@ a{color:var(--seaL)}
 <header><h1>Ponla en tu iPhone</h1><button class="x" id="close2">Volver</button></header>
 <div class="card"><h3>Icono de la app</h3><p>En Safari, toca el botón de compartir (el cuadrado con la flecha hacia arriba) y elige «Añadir a pantalla de inicio».</p></div>
 <div class="card"><h3>Acceso directo al rescate</h3><p>Abre <a href="#rescate">este enlace al modo rescate</a> y añádelo también a la pantalla de inicio. Al tocarlo irás directo al modo rescate, como haría un widget.</p></div>
-<p class="mute" style="margin-top:14px">Versión 5. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
+<p class="mute" style="margin-top:14px">Versión 6. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
+</section>
+
+<section class="v" id="ask" aria-label="Preguntas de fe y moral">
+<header><h1>Pregunta</h1><button class="x" id="close3">Volver</button></header>
+<p class="mute">Respuestas breves según el Catecismo de la Iglesia Católica, con el número para que puedas leerlo entero. Son un resumen, no una cita literal.</p>
+<div id="faq"></div>
+<div class="card"><h3>Pregunta lo que quieras</h3><textarea id="q" aria-label="Tu pregunta" placeholder="Por ejemplo: ¿es pecado mirar fotos provocativas en redes?"></textarea>
+<a class="big alt" id="askClaude" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="https://claude.ai/new" target="_blank" rel="noopener">Preguntar a Claude</a>
+<a class="ghost" id="askGpt" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="https://chatgpt.com/" target="_blank" rel="noopener">Preguntar a ChatGPT</a>
+<button class="ghost" id="copyQ">Copiar pregunta</button>
+<p class="mute" id="copied" style="margin:6px 0 0"></p></div>
 </section>
 
 <script>
@@ -125,6 +139,18 @@ const videos=[
 ];
 
 const art=([a,b],i)=>`<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="300" height="400" fill="url(#g${i})"/><circle cx="${80+i*45}" cy="${120-i*10}" r="44" fill="#fff" opacity=".45"/><path d="M0 250 Q80 210 150 240 T300 228 V400 H0Z" fill="${b}" opacity=".5"/><path d="M0 290 Q90 260 170 285 T300 275 V400 H0Z" fill="${b}" opacity=".8"/></svg>`;
+
+
+// Preguntas frecuentes: resumen del Catecismo con sus números.
+const faq=[
+ ['¿Por qué está mal la pornografía?','El Catecismo dice que la pornografía saca los actos sexuales de la intimidad de los esposos para mostrarlos a otros. Atenta contra la castidad, desfigura el acto conyugal y ofende la dignidad de quien la hace, de quien la vende y de quien la mira, porque convierte a las personas en objeto de placer.','2354'],
+ ['¿Y la masturbación?','La considera un acto contrario a la castidad, porque usa la sexualidad fuera de su sentido de entrega y amor. Pero pide tener en cuenta la inmadurez, la fuerza del hábito, la ansiedad y otros factores, que pueden reducir mucho la culpa.','2352'],
+ ['¿Qué es la castidad?','Es la integración de la sexualidad en la persona, de modo que esté al servicio del amor. Supone aprender a dominarse a uno mismo, y es una tarea de toda la vida que se apoya en la gracia de Dios.','2337, 2339, 2342'],
+ ['He caído otra vez. ¿Dios me sigue queriendo?','Sí. El Evangelio es la revelación de la misericordia de Dios con los pecadores. Para recibirla hay que reconocer las propias faltas. La confesión frecuente ayuda a crecer y a sanar.','1846, 1847, 1458'],
+ ['¿Cuándo un pecado es grave?','Para que un pecado sea mortal tienen que darse a la vez tres cosas: materia grave, plena conciencia y consentimiento deliberado. La ignorancia involuntaria o la fuerza de las pasiones pueden disminuir la responsabilidad.','1857, 1859, 1860'],
+ ['¿Cómo lucho por la pureza de corazón?','El Catecismo propone la oración, la virtud de la castidad, la pureza de intención y la pureza de la mirada: cuidar lo que miras y lo que dejas entrar en tu imaginación.','2520']
+];
+const prompt=q=>'Responde a esta pregunta según el Catecismo de la Iglesia Católica, citando los números del Catecismo en los que te basas, en español y con un tono cercano: '+q;
 
 // Fotos propias: se guardan en IndexedDB, solo en este dispositivo.
 let fotos=[];
@@ -174,6 +200,12 @@ function goHome(){clearInterval(timer);if(location.hash)history.replaceState(nul
 
 $('tabs').addEventListener('click',e=>{const k=e.target.dataset.k;if(k){cur=k;render()}});
 $('help').addEventListener('click',openRescue);
+$('faq').innerHTML=faq.map(f=>`<details class="card"><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p><p class="mute">Catecismo, n. ${esc(f[2])}</p></details>`).join('');
+const upd=()=>{const q=$('q').value.trim(),t=encodeURIComponent(prompt(q||'…'));$('askClaude').href='https://claude.ai/new?q='+t;$('askGpt').href='https://chatgpt.com/?q='+t;try{store.set('q',$('q').value)}catch(e){}};
+$('q').value=store.get('q','');upd();$('q').addEventListener('input',upd);
+$('copyQ').addEventListener('click',()=>{const t=prompt($('q').value.trim());const ok=()=>{$('copied').textContent='Copiada. Pégala en el chat que uses.'};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>{$('copied').textContent='No se ha podido copiar.'});else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.remove()}});
+$('askHome').addEventListener('click',()=>show('ask'));
+$('close3').addEventListener('click',goHome);
 $('fotosHome').addEventListener('click',()=>{openRescue();cur='mira';render()});
 $('close').addEventListener('click',goHome);
 $('close2').addEventListener('click',goHome);
