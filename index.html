@@ -92,12 +92,10 @@ a{color:var(--seaL)}
 <header><h1>Ponla en tu iPhone</h1><button class="x" id="close2">Volver</button></header>
 <div class="card"><h3>Icono de la app</h3><p>En Safari, toca el botón de compartir (el cuadrado con la flecha hacia arriba) y elige «Añadir a pantalla de inicio».</p></div>
 <div class="card"><h3>Acceso directo al rescate</h3><p>Abre <a href="#rescate">este enlace al modo rescate</a> y añádelo también a la pantalla de inicio. Al tocarlo irás directo al modo rescate, como haría un widget.</p></div>
-<p class="mute" style="margin-top:14px">Versión 16. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
+<p class="mute" style="margin-top:14px">Versión 17. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
 </section>
 
-<div id="askHold" hidden><div id="askBody">
-<p class="mute">Respuestas breves según el Catecismo de la Iglesia Católica, con el número para que puedas leerlo entero. Son un resumen, no una cita literal.</p>
-<div id="faq"></div>
+<div id="askHold" hidden><div id="askBody"><div id="faq" hidden></div>
 <div class="card" id="chat" hidden><h3>Pregúntale a Ancla</h3><div id="log" aria-live="polite"></div><textarea id="cq" aria-label="Escribe tu pregunta" placeholder="Escribe tu pregunta"></textarea><button class="big alt" id="send">Enviar</button><button class="ghost" id="clear">Borrar conversación</button><p class="mute" style="margin:6px 0 0">Respuestas generadas por IA a partir del Catecismo. Pueden equivocarse: comprueba los números citados.</p></div>
 <div class="card" id="links"><h3>Pregunta lo que quieras</h3><textarea id="q" aria-label="Tu pregunta" placeholder="Por ejemplo: ¿es pecado mirar fotos provocativas en redes?"></textarea>
 <a class="big alt" id="askClaude" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="https://claude.ai/new" target="_blank" rel="noopener">Preguntar a Claude</a>
@@ -175,7 +173,7 @@ const views={
  respira:()=>`<h2>Respira conmigo</h2><p>Inhala cuando crezca, exhala cuando se encoja. Un minuto basta para bajar el impulso.</p><div class="breath"><div class="orb" id="orb">Listo</div></div><button class="big" id="go">Empezar 1 minuto</button>`,
  mira:()=>`<h2>Recuerda por qué</h2><label class="add">Añadir mis fotos<input type="file" id="pick" accept="image/*" multiple></label><div class="gal" id="gal" style="margin-top:12px">${fotos.map((f,i)=>`<figure><img src="${f.src}" alt="Tu foto ${i+1}"><button class="del" data-del="${f.id}">Quitar</button></figure>`).join('')}${frases.map((f,i)=>`<figure>${art(f,i)}<figcaption>${esc(f[2])}</figcaption></figure>`).join('')}</div><p class="mute" style="margin-top:8px">Tus fotos se guardan solo en este móvil. Ilustraciones bonitas para guardar: <a href="https://www.patite.es" target="_blank" rel="noopener">patite.es</a> y <a href="https://x.com/patite3" target="_blank" rel="noopener">@patite3</a>.</p><div class="card tip"><h3>Tus razones</h3><p style="margin:0">${esc(store.get('why','Quiero ser libre y estar presente con los míos.'))}</p></div>`,
  escucha:()=>`<h2>Escucha algo que te ayude</h2>`+videos.map((v,i)=>`<div class="card"><button class="vid vbtn" data-v="${i}"><div class="play"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M6 3l13 8-13 8z" fill="#fff"/></svg></div><div style="text-align:left"><h3>${esc(v[0])}</h3><span class="mute">${esc(v[1])}</span></div></button><div class="frame" id="f${i}"></div><a class="mute" href="https://www.youtube.com/watch?v=${encodeURIComponent(v[2])}${v[3]!=null?'&t='+v[3]+'s':''}" target="_blank" rel="noopener">Abrir en YouTube</a></div>`).join(''),
- pregunta:()=>`<h2>Preguntas de fe y moral</h2>`,
+ pregunta:()=>'',
  actua:()=>`<h2>Tu reto ahora</h2><div class="card"><h3>${esc(reto[0])}</h3><p style="margin:0">${esc(reto[1])}</p></div><div style="flex:1"></div><button class="big" id="done">Hecho, sigo firme</button><button class="ghost" id="other">Dame otro reto</button>`
 };
 
