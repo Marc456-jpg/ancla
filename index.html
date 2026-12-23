@@ -90,7 +90,7 @@ a{color:var(--seaL)}
 <header><h1>Ponla en tu iPhone</h1><button class="x" id="close2">Volver</button></header>
 <div class="card"><h3>Icono de la app</h3><p>En Safari, toca el botón de compartir (el cuadrado con la flecha hacia arriba) y elige «Añadir a pantalla de inicio».</p></div>
 <div class="card"><h3>Acceso directo al rescate</h3><p>Abre <a href="#rescate">este enlace al modo rescate</a> y añádelo también a la pantalla de inicio. Al tocarlo irás directo al modo rescate, como haría un widget.</p></div>
-<p class="mute" style="margin-top:14px">Versión 14. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
+<p class="mute" style="margin-top:14px">Versión 15. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
 </section>
 
 <section class="v" id="ask" aria-label="Preguntas de fe y moral">
@@ -165,7 +165,7 @@ const shrink=file=>new Promise((ok,ko)=>{const u=URL.createObjectURL(file),im=ne
 async function addFotos(files){let n=Date.now();for(const f of files){try{const src=await shrink(f);await tx('readwrite',st=>st.put({id:n++,src}))}catch(e){}}await loadFotos();render()}
 loadFotos();
 
-const tabs=[['mira','Fotos'],['escucha','Vídeos'],['actua','Actúa'],['respira','Respira']];
+const tabs=[['mira','Fotos'],['escucha','Vídeos']];
 let cur='mira',timer=null,reto=null;
 const pick=()=>retos[Math.floor(Math.random()*retos.length)];
 
