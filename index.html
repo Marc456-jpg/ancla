@@ -73,8 +73,7 @@ a{color:var(--seaL)}
 <svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 Q100 30 200 62 T400 50 V120 H0Z" fill="#7fd1c7" opacity=".25"/><path d="M0 95 Q110 70 210 90 T400 82 V120 H0Z" fill="#7fd1c7" opacity=".4"/></svg>
 <b id="days">0</b><span id="dlabel">días firme</span>
 </div>
-<button class="big" id="help">Necesito ayuda ahora</button>
-<div class="card"><h3>Mis razones</h3><textarea id="why" aria-label="Mis razones"></textarea><p class="mute" style="margin:6px 0 0">Se guarda solo en este móvil.</p></div>
+<button class="big" id="help">Ancla</button>
 <button class="ghost" id="fotosHome">Mis fotos</button>
 <button class="ghost" id="askHome">Preguntas de fe y moral</button>
 <button class="ghost" id="reset">He caído, empiezo de nuevo</button>
@@ -91,7 +90,7 @@ a{color:var(--seaL)}
 <header><h1>Ponla en tu iPhone</h1><button class="x" id="close2">Volver</button></header>
 <div class="card"><h3>Icono de la app</h3><p>En Safari, toca el botón de compartir (el cuadrado con la flecha hacia arriba) y elige «Añadir a pantalla de inicio».</p></div>
 <div class="card"><h3>Acceso directo al rescate</h3><p>Abre <a href="#rescate">este enlace al modo rescate</a> y añádelo también a la pantalla de inicio. Al tocarlo irás directo al modo rescate, como haría un widget.</p></div>
-<p class="mute" style="margin-top:14px">Versión 13. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
+<p class="mute" style="margin-top:14px">Versión 14. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
 </section>
 
 <section class="v" id="ask" aria-label="Preguntas de fe y moral">
@@ -178,7 +177,7 @@ const views={
 };
 
 function show(id){for(const s of document.querySelectorAll('.v'))s.classList.toggle('on',s.id===id);scrollTo(0,0)}
-function renderHome(){const d=days();$('days').textContent=d;$('dlabel').textContent=d===1?'día firme':'días firme';$('why').value=store.get('why','Quiero ser libre y estar presente con los míos.')}
+function renderHome(){const d=days();$('days').textContent=d;$('dlabel').textContent=d===1?'día firme':'días firme'}
 function render(){
  clearInterval(timer);
  $('tabs').innerHTML=tabs.map(([k,l])=>`<button role="tab" data-k="${k}" aria-selected="${k===cur}">${l}</button>`).join('');
@@ -215,7 +214,6 @@ $('fotosHome').addEventListener('click',()=>{openRescue();cur='mira';render()});
 $('close').addEventListener('click',goHome);
 $('close2').addEventListener('click',goHome);
 $('info').addEventListener('click',()=>show('install'));
-$('why').addEventListener('input',e=>store.set('why',e.target.value));
 $('reset').addEventListener('click',()=>{$('confirm').hidden=false});
 $('no').addEventListener('click',()=>{$('confirm').hidden=true});
 $('yes').addEventListener('click',()=>{start=today();store.set('start',start);$('confirm').hidden=true;renderHome()});
