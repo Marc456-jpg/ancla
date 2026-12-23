@@ -56,6 +56,9 @@ textarea{width:100%;min-height:96px;border-radius:14px;border:1px solid var(--ch
 .add input{position:absolute;width:1px;height:1px;opacity:0}
 details.card summary{font-weight:700;font-size:18px;cursor:pointer;min-height:28px}
 details.card p{margin:10px 0 0}
+.msg{border-radius:16px;padding:10px 12px;margin:0 0 8px;white-space:pre-wrap}
+.msg.u{background:var(--sea);color:#fff;margin-left:15%}
+.msg.a{background:var(--chip);margin-right:10%}
 .vbtn{border:0;background:transparent;color:inherit;padding:0;width:100%;margin-bottom:8px}
 .frame iframe{display:block;width:100%;height:56vw;max-height:300px;border:0;border-radius:14px;margin-bottom:8px}
 .vid{display:flex;gap:12px;align-items:center}
@@ -95,7 +98,8 @@ a{color:var(--seaL)}
 <div id="askHold" hidden><div id="askBody">
 <p class="mute">Respuestas breves según el Catecismo de la Iglesia Católica, con el número para que puedas leerlo entero. Son un resumen, no una cita literal.</p>
 <div id="faq"></div>
-<div class="card"><h3>Pregunta lo que quieras</h3><textarea id="q" aria-label="Tu pregunta" placeholder="Por ejemplo: ¿es pecado mirar fotos provocativas en redes?"></textarea>
+<div class="card" id="chat" hidden><h3>Pregúntale a Ancla</h3><div id="log" aria-live="polite"></div><textarea id="cq" aria-label="Escribe tu pregunta" placeholder="Escribe tu pregunta"></textarea><button class="big alt" id="send">Enviar</button><button class="ghost" id="clear">Borrar conversación</button><p class="mute" style="margin:6px 0 0">Respuestas generadas por IA a partir del Catecismo. Pueden equivocarse: comprueba los números citados.</p></div>
+<div class="card" id="links"><h3>Pregunta lo que quieras</h3><textarea id="q" aria-label="Tu pregunta" placeholder="Por ejemplo: ¿es pecado mirar fotos provocativas en redes?"></textarea>
 <a class="big alt" id="askClaude" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="https://claude.ai/new" target="_blank" rel="noopener">Preguntar a Claude</a>
 <a class="ghost" id="askGpt" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="https://chatgpt.com/" target="_blank" rel="noopener">Preguntar a ChatGPT</a>
 <button class="ghost" id="copyQ">Copiar pregunta</button>
@@ -205,6 +209,24 @@ function goHome(){clearInterval(timer);if(location.hash)history.replaceState(nul
 
 $('tabs').addEventListener('click',e=>{const k=e.target.dataset.k;if(k){cur=k;render()}});
 $('help').addEventListener('click',openRescue);
+
+// Chat: pon aquí la dirección del Worker de Cloudflare cuando esté creado.
+const CHAT_URL='';
+let conv=store.get('chat',[]);
+const drawChat=()=>{$('log').innerHTML=conv.map(m=>`<p class="msg ${m.role==='user'?'u':'a'}">${esc(m.content)}</p>`).join('')};
+async function sendChat(){
+ const q=$('cq').value.trim();if(!q)return;
+ conv.push({role:'user',content:q});$('cq').value='';drawChat();
+ $('send').disabled=true;$('send').textContent='Pensando…';
+ try{
+  const r=await fetch(CHAT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:conv.slice(-8)})});
+  const d=await r.json();conv.push({role:'assistant',content:d.reply||d.error||'No he podido responder.'});
+ }catch(e){conv.push({role:'assistant',content:'No hay conexión. Prueba otra vez en un momento.'})}
+ store.set('chat',conv.slice(-30));drawChat();$('send').disabled=false;$('send').textContent='Enviar';
+}
+if(CHAT_URL){$('chat').hidden=false;$('links').hidden=true;drawChat();
+ $('send').addEventListener('click',sendChat);
+ $('clear').addEventListener('click',()=>{conv=[];store.set('chat',conv);drawChat()});}
 $('faq').innerHTML=faq.map(f=>`<details class="card"><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p><p class="mute">Catecismo, n. ${esc(f[2])}</p></details>`).join('');
 const upd=()=>{const q=$('q').value.trim(),t=encodeURIComponent(prompt(q||'…'));$('askClaude').href='https://claude.ai/new?q='+t;$('askGpt').href='https://chatgpt.com/?q='+t;try{store.set('q',$('q').value)}catch(e){}};
 $('q').value=store.get('q','');upd();$('q').addEventListener('input',upd);
