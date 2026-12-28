@@ -67,6 +67,11 @@ details.card p{margin:10px 0 0}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
 .chip{flex:none;border:0;border-radius:20px;height:40px;padding:0 14px;background:var(--chip);color:var(--ink);font-weight:500}
 .chip[aria-pressed=true]{background:var(--sun);color:#fff}
+.mood{background:var(--card);border-radius:18px;padding:10px 12px;margin-bottom:10px;box-shadow:0 6px 20px -12px rgba(10,47,56,.4)}
+.mood span{font-weight:700;display:block;margin-bottom:6px}
+.mood .chips{margin:0;padding:0}
+.big2{font-size:22px;line-height:1.2;margin:0 0 4px;font-weight:700}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0}.bar b{flex:none;width:6.5em;font-weight:500}.bar i{display:block;height:14px;border-radius:7px;background:var(--sun)}.bar em{font-style:normal;color:var(--mute);font-size:14px}
 .vbtn{border:0;background:transparent;color:inherit;padding:0;width:100%;margin-bottom:8px}
 .frame iframe{display:block;width:100%;height:56vw;max-height:300px;border:0;border-radius:14px;margin-bottom:8px}
 .vid{display:flex;gap:12px;align-items:center}
@@ -86,21 +91,31 @@ a{color:var(--seaL)}
 </div>
 <button class="big" id="help">Ancla</button>
 <button class="ghost" id="fotosHome">Mis fotos</button>
+<button class="ghost" id="pattHome">Mis momentos difíciles</button>
 <button class="ghost" id="reset">Empezar de nuevo</button>
 <div class="card" id="confirm" hidden><p>¿Empezar de nuevo la cuenta de días desde hoy?</p><button class="big alt" id="yes">Sí, empezar de nuevo</button><button class="ghost" id="no">Cancelar</button></div>
 </section>
 
 <section class="v" id="rescue" aria-label="Modo rescate">
 <header><h1>Modo rescate</h1><button class="x" id="close">Cerrar</button></header>
+<div class="mood" id="mood" hidden><span>¿Cómo estás?</span><div class="chips" id="moods"></div></div>
 <div class="tabs" role="tablist" id="tabs"></div>
 <div class="pane" id="pane"></div>
+</section>
+
+<section class="v" id="patt" aria-label="Mis momentos difíciles">
+<header><h1>Mis momentos difíciles</h1><button class="x" id="close4">Volver</button></header>
+<div id="pattBody"></div>
+<p class="mute" style="margin-top:14px">Cada vez que tocas «Ancla» se guarda el día y la hora, y lo que marques. Todo se queda solo en este móvil.</p>
+<button class="ghost" id="pattDel">Borrar mi registro</button>
+<div class="card" id="pattConfirm" hidden><p>¿Borrar todo el registro de momentos?</p><button class="big alt" id="pattYes">Sí, borrar</button><button class="ghost" id="pattNo">Cancelar</button></div>
 </section>
 
 <section class="v" id="install" aria-label="Instalar">
 <header><h1>Ponla en tu iPhone</h1><button class="x" id="close2">Volver</button></header>
 <div class="card"><h3>Icono de la app</h3><p>En Safari, toca el botón de compartir (el cuadrado con la flecha hacia arriba) y elige «Añadir a pantalla de inicio».</p></div>
 <div class="card"><h3>Acceso directo al rescate</h3><p>Abre <a href="#rescate">este enlace al modo rescate</a> y añádelo también a la pantalla de inicio. Al tocarlo irás directo al modo rescate, como haría un widget.</p></div>
-<p class="mute" style="margin-top:14px">Versión 20. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
+<p class="mute" style="margin-top:14px">Versión 21. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
 </section>
 
 <div id="askHold" hidden><div id="askBody"><div id="faq" hidden></div>
@@ -212,11 +227,37 @@ function breathe(){
  step();go.textContent='60 s';
  timer=setInterval(()=>{t--;go.textContent=t+' s';if(t%4===0)step();if(t<=0){clearInterval(timer);orb.textContent='Bien';orb.style.transform='scale(1)';go.textContent='Repetir';go.disabled=false}},1000);
 }
-function openRescue(){cur='mira';reto=pick();render();show('rescue')}
+// Registro de momentos: día, hora y estado, solo en este móvil.
+const MOODS=['Aburrido','Solo','Estresado','Cansado','Triste','Otro'];
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const FRANJAS=[['madrugada',0,6],['mañana',6,12],['tarde',12,20],['noche',20,24]];
+const franja=h=>FRANJAS.find(f=>h>=f[1]&&h<f[2])[0];
+let mlog=store.get('mlog',[]);
+function logMoment(){mlog.push({t:Date.now(),m:null});mlog=mlog.slice(-500);store.set('mlog',mlog);
+ $('moods').innerHTML=MOODS.map(m=>`<button class="chip" data-m="${m}">${m}</button>`).join('')+'<button class="chip" data-m="">Saltar</button>';$('mood').hidden=false}
+$('moods').addEventListener('click',e=>{const m=e.target.dataset&&e.target.dataset.m;if(m==null)return;if(m&&mlog.length){mlog[mlog.length-1].m=m;store.set('mlog',mlog)}$('mood').hidden=true});
+function bars(title,counts){const tot=Math.max(1,...Object.values(counts));return `<div class="card"><h3>${title}</h3>${Object.entries(counts).map(([k,n])=>`<div class="bar"><b>${esc(k[0].toUpperCase()+k.slice(1))}</b><i style="width:${Math.round(n/tot*60)}%"></i><em>${n}</em></div>`).join('')}</div>`}
+function renderPatt(){
+ const n=mlog.length;
+ if(n<5){$('pattBody').innerHTML=`<div class="card"><p class="big2">Aún estoy aprendiendo</p><p style="margin:0">Llevas ${n} ${n===1?'registro':'registros'}. Con 5 o más te enseño cuándo suelen llegar tus momentos difíciles.</p></div>`;return}
+ const combo={},fr={},dia={},mo={};
+ for(const e of mlog){const d=new Date(e.t),k=DIAS[d.getDay()]+' por la '+franja(d.getHours());combo[k]=(combo[k]||0)+1;const f=franja(d.getHours());fr[f]=(fr[f]||0)+1;const dd=DIAS[d.getDay()];dia[dd]=(dia[dd]||0)+1;if(e.m)mo[e.m]=(mo[e.m]||0)+1}
+ const top=Object.entries(combo).sort((a,b)=>b[1]-a[1])[0];
+ const frO={};for(const f of FRANJAS)if(fr[f[0]])frO[f[0]]=fr[f[0]];
+ const diaO={};for(const d of [1,2,3,4,5,6,0])if(dia[DIAS[d]])diaO[DIAS[d]]=dia[DIAS[d]];
+ const moO=Object.fromEntries(Object.entries(mo).sort((a,b)=>b[1]-a[1]));
+ $('pattBody').innerHTML=`<div class="card"><p class="mute" style="margin:0">Tu momento más difícil</p><p class="big2">${esc(top[0][0].toUpperCase()+top[0].slice(1))}</p><p style="margin:0">${top[1]} de tus ${n} registros. Prepárate antes: sal, queda con alguien o deja el móvil fuera del cuarto.</p></div>`+bars('Por hora del día',frO)+bars('Por día de la semana',diaO)+(Object.keys(moO).length?bars('Cómo te sentías',moO):'');
+}
+$('pattHome').addEventListener('click',()=>{renderPatt();show('patt')});
+$('close4').addEventListener('click',goHome);
+$('pattDel').addEventListener('click',()=>{$('pattConfirm').hidden=false});
+$('pattNo').addEventListener('click',()=>{$('pattConfirm').hidden=true});
+$('pattYes').addEventListener('click',()=>{mlog=[];store.set('mlog',mlog);$('pattConfirm').hidden=true;renderPatt()});
+function openRescue(log){cur='mira';reto=pick();$('mood').hidden=true;if(log===true)logMoment();render();show('rescue')}
 function goHome(){clearInterval(timer);if(location.hash)history.replaceState(null,'',location.pathname+location.search);renderHome();show('home')}
 
 $('tabs').addEventListener('click',e=>{const k=e.target.dataset.k;if(k){cur=k;render()}});
-$('help').addEventListener('click',openRescue);
+$('help').addEventListener('click',()=>openRescue(true));
 
 // Chat: pon aquí la dirección del Worker de Cloudflare cuando esté creado.
 const CHAT_URL='';
@@ -249,10 +290,10 @@ $('no').addEventListener('click',()=>{$('confirm').hidden=true});
 $('yes').addEventListener('click',()=>{start=today();store.set('start',start);$('confirm').hidden=true;renderHome()});
 
 // Actualización automática: si hay una versión más nueva publicada, recarga.
-const APP_V=20;
+const APP_V=21;
 const checkUpdate=()=>{if(!window.fetch)return;fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V=(\d+);/);if(m&&Number(m[1])>APP_V)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(()=>{})};
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
-const route=()=>{if(location.hash==='#rescate')openRescue()};
+const route=()=>{if(location.hash==='#rescate')openRescue(true)};
 addEventListener('hashchange',route);
 renderHome();route();
 }
