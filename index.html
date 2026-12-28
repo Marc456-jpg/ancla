@@ -100,7 +100,7 @@ a{color:var(--seaL)}
 <header><h1>Ponla en tu iPhone</h1><button class="x" id="close2">Volver</button></header>
 <div class="card"><h3>Icono de la app</h3><p>En Safari, toca el botón de compartir (el cuadrado con la flecha hacia arriba) y elige «Añadir a pantalla de inicio».</p></div>
 <div class="card"><h3>Acceso directo al rescate</h3><p>Abre <a href="#rescate">este enlace al modo rescate</a> y añádelo también a la pantalla de inicio. Al tocarlo irás directo al modo rescate, como haría un widget.</p></div>
-<p class="mute" style="margin-top:14px">Versión 19. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
+<p class="mute" style="margin-top:14px">Versión 20. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
 </section>
 
 <div id="askHold" hidden><div id="askBody"><div id="faq" hidden></div>
@@ -248,6 +248,10 @@ $('reset').addEventListener('click',()=>{$('confirm').hidden=false});
 $('no').addEventListener('click',()=>{$('confirm').hidden=true});
 $('yes').addEventListener('click',()=>{start=today();store.set('start',start);$('confirm').hidden=true;renderHome()});
 
+// Actualización automática: si hay una versión más nueva publicada, recarga.
+const APP_V=20;
+const checkUpdate=()=>{if(!window.fetch)return;fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V=(\d+);/);if(m&&Number(m[1])>APP_V)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(()=>{})};
+checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 const route=()=>{if(location.hash==='#rescate')openRescue()};
 addEventListener('hashchange',route);
 renderHome();route();
