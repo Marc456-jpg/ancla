@@ -59,6 +59,14 @@ details.card p{margin:10px 0 0}
 .msg{border-radius:16px;padding:10px 12px;margin:0 0 8px;white-space:pre-wrap}
 .msg.u{background:var(--sea);color:#fff;margin-left:15%}
 .msg.a{background:var(--chip);margin-right:10%}
+.stage{margin:0 -18px;background:#000}
+.stage iframe{display:block;width:100%;height:min(62vh,130vw);border:0}
+.vnav{display:flex;align-items:center;gap:10px;margin:12px 0}
+.vnav .x{flex:none;width:52px;height:52px;padding:0;font-size:28px;line-height:1}
+.vt{flex:1;text-align:center}.vt h3{font-size:18px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
+.chip{flex:none;border:0;border-radius:20px;height:40px;padding:0 14px;background:var(--chip);color:var(--ink);font-weight:500}
+.chip[aria-pressed=true]{background:var(--sun);color:#fff}
 .vbtn{border:0;background:transparent;color:inherit;padding:0;width:100%;margin-bottom:8px}
 .frame iframe{display:block;width:100%;height:56vw;max-height:300px;border:0;border-radius:14px;margin-bottom:8px}
 .vid{display:flex;gap:12px;align-items:center}
@@ -92,7 +100,7 @@ a{color:var(--seaL)}
 <header><h1>Ponla en tu iPhone</h1><button class="x" id="close2">Volver</button></header>
 <div class="card"><h3>Icono de la app</h3><p>En Safari, toca el botón de compartir (el cuadrado con la flecha hacia arriba) y elige «Añadir a pantalla de inicio».</p></div>
 <div class="card"><h3>Acceso directo al rescate</h3><p>Abre <a href="#rescate">este enlace al modo rescate</a> y añádelo también a la pantalla de inicio. Al tocarlo irás directo al modo rescate, como haría un widget.</p></div>
-<p class="mute" style="margin-top:14px">Versión 18. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
+<p class="mute" style="margin-top:14px">Versión 19. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
 </section>
 
 <div id="askHold" hidden><div id="askBody"><div id="faq" hidden></div>
@@ -166,13 +174,15 @@ async function addFotos(files){let n=Date.now();for(const f of files){try{const 
 loadFotos();
 
 const tabs=[['mira','Fotos'],['escucha','Vídeos'],['pregunta','Preguntas']];
+let vi=Math.min(Number(store.get('vi',0))||0,videos.length-1);
+const vsrc=v=>'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v[2])+'?playsinline=1&rel=0&modestbranding=1&autoplay=1'+(v[3]!=null?'&start='+v[3]:'')+(v[4]!=null?'&end='+v[4]:'');
 let cur='mira',timer=null,reto=null;
 const pick=()=>retos[Math.floor(Math.random()*retos.length)];
 
 const views={
  respira:()=>`<h2>Respira conmigo</h2><p>Inhala cuando crezca, exhala cuando se encoja. Un minuto basta para bajar el impulso.</p><div class="breath"><div class="orb" id="orb">Listo</div></div><button class="big" id="go">Empezar 1 minuto</button>`,
  mira:()=>`<h2>Recuerda por qué</h2><label class="add">Añadir mis fotos<input type="file" id="pick" accept="image/*" multiple></label><div class="gal" id="gal" style="margin-top:12px">${fotos.map((f,i)=>`<figure><img src="${f.src}" alt="Tu foto ${i+1}"><button class="del" data-del="${f.id}">Quitar</button></figure>`).join('')}${frases.map((f,i)=>`<figure>${art(f,i)}<figcaption>${esc(f[2])}</figcaption></figure>`).join('')}</div><p class="mute" style="margin-top:8px">Tus fotos se guardan solo en este móvil. Ilustraciones bonitas para guardar: <a href="https://www.patite.es" target="_blank" rel="noopener">patite.es</a> y <a href="https://x.com/patite3" target="_blank" rel="noopener">@patite3</a>.</p><div class="card tip"><h3>Tus razones</h3><p style="margin:0">${esc(store.get('why','Quiero ser libre y estar presente con los míos.'))}</p></div>`,
- escucha:()=>`<h2>Escucha algo que te ayude</h2>`+videos.map((v,i)=>`<div class="card"><button class="vid vbtn" data-v="${i}"><div class="play"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M6 3l13 8-13 8z" fill="#fff"/></svg></div><div style="text-align:left"><h3>${esc(v[0])}</h3><span class="mute">${esc(v[1])}</span></div></button><div class="frame" id="f${i}"></div><a class="mute" href="https://www.youtube.com/watch?v=${encodeURIComponent(v[2])}${v[3]!=null?'&t='+v[3]+'s':''}" target="_blank" rel="noopener">Abrir en YouTube</a></div>`).join(''),
+ escucha:()=>{const v=videos[vi];return `<div class="stage"><iframe id="player" src="${vsrc(v)}" title="${esc(v[0])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="vnav"><button class="x" id="vprev" aria-label="Anterior">‹</button><div class="vt"><h3>${esc(v[0])}</h3><span class="mute">${esc(v[1])} · ${vi+1} de ${videos.length}</span></div><button class="x" id="vnext" aria-label="Siguiente">›</button></div><div class="chips">${videos.map((w,j)=>`<button class="chip" data-v="${j}" aria-pressed="${j===vi}">${esc(w[3]!=null?'Momento '+(j+1):'Vídeo completo')}</button>`).join('')}</div><a class="mute" href="https://www.youtube.com/watch?v=${encodeURIComponent(v[2])}${v[3]!=null?'&t='+v[3]+'s':''}" target="_blank" rel="noopener">Abrir en YouTube</a>`},
  pregunta:()=>'',
  actua:()=>`<h2>Tu reto ahora</h2><div class="card"><h3>${esc(reto[0])}</h3><p style="margin:0">${esc(reto[1])}</p></div><div style="flex:1"></div><button class="big" id="done">Hecho, sigo firme</button><button class="ghost" id="other">Dame otro reto</button>`
 };
@@ -186,7 +196,7 @@ function render(){
  $('pane').innerHTML=views[cur]();
  if(cur==='pregunta')$('pane').appendChild($('askBody'));
  if(cur==='respira')$('go').addEventListener('click',breathe);
- if(cur==='escucha')$('pane').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.vbtn');if(!b)return;const i=b.dataset.v,f=$('f'+i);if(!f.firstChild){const fr=document.createElement('iframe');const v=videos[i];fr.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v[2])+'?playsinline=1&rel=0&autoplay=1'+(v[3]!=null?'&start='+v[3]:'')+(v[4]!=null?'&end='+v[4]:'');fr.title=videos[i][0];fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';fr.allowFullscreen=true;f.appendChild(fr)}});
+ if(cur==='escucha'){const go=k=>{vi=(k+videos.length)%videos.length;store.set('vi',vi);render()};$('vprev').addEventListener('click',()=>go(vi-1));$('vnext').addEventListener('click',()=>go(vi+1));for(const c of document.querySelectorAll('.chip'))c.addEventListener('click',()=>go(Number(c.dataset.v)));}
  if(cur==='mira'){
   $('pick').addEventListener('change',e=>{const f=[...e.target.files];if(f.length)addFotos(f)});
   $('gal').addEventListener('click',e=>{const id=e.target.dataset&&e.target.dataset.del;if(id)tx('readwrite',st=>st.delete(Number(id))).then(loadFotos).then(render)});
