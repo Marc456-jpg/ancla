@@ -54,6 +54,7 @@ textarea{width:100%;min-height:96px;border-radius:14px;border:1px solid var(--ch
 .del{position:absolute;top:10px;right:10px;border:0;border-radius:20px;height:40px;padding:0 14px;background:rgba(0,0,0,.55);color:#fff;font-weight:500}
 .add{display:flex;align-items:center;justify-content:center;border:2px dashed var(--seaL);color:var(--seaL);border-radius:24px;min-height:56px;margin-top:12px;font-weight:700;cursor:pointer}
 .add input{position:absolute;width:1px;height:1px;opacity:0}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 details.card summary{font-weight:700;font-size:18px;cursor:pointer;min-height:28px}
 details.card p{margin:10px 0 0}
 .msg{border-radius:16px;padding:10px 12px;margin:0 0 8px;white-space:pre-wrap}
@@ -75,6 +76,7 @@ details.card p{margin:10px 0 0}
 .chips.wrap{flex-wrap:wrap;overflow:visible}
 .msg sup{font-size:11px;margin-left:2px}
 .cites{margin:-2px 10% 10px 0;font-size:14px}.cites a,.cites span{display:block;color:var(--mute)}
+blockquote{margin:10px 0 4px;padding:2px 0 2px 12px;border-left:4px solid var(--sun);font-style:italic}
 .vbtn{border:0;background:transparent;color:inherit;padding:0;width:100%;margin-bottom:8px}
 .frame iframe{display:block;width:100%;height:56vw;max-height:300px;border:0;border-radius:14px;margin-bottom:8px}
 .vid{display:flex;gap:12px;align-items:center}
@@ -95,6 +97,7 @@ a{color:var(--seaL)}
 <button class="big" id="help">Ancla</button>
 <button class="big alt" id="doorHome">Cierra la puerta</button>
 <button class="ghost" id="fotosHome">Mis fotos</button>
+<button class="ghost" id="whyHome">Lo que dice el Catecismo</button>
 <button class="ghost" id="pattHome">Mis momentos difíciles</button>
 <button class="ghost" id="reset">Empezar de nuevo</button>
 <div class="card" id="confirm" hidden><p>¿Empezar de nuevo la cuenta de días desde hoy?</p><button class="big alt" id="yes">Sí, empezar de nuevo</button><button class="ghost" id="no">Cancelar</button></div>
@@ -144,12 +147,52 @@ a{color:var(--seaL)}
 <p class="mute">Si un botón no hace nada, abre Ajustes a mano y entra en Tiempo de uso.</p></details>
 </section>
 
+<section class="v" id="why" aria-label="Lo que dice el Catecismo">
+<header><h1>¿Por qué está mal masturbarse?</h1><button class="x" id="close6">Volver</button></header>
+<p>La Iglesia no lo dice para hacerte sentir mal, sino porque cree que tu sexualidad está hecha para algo grande: amar y entregarte a otra persona. Aquí tienes lo que dice el Catecismo, con sus palabras, y una explicación nuestra en sencillo.</p>
+
+<div class="card"><h3>Lo que dice el Catecismo</h3>
+<blockquote>«Tanto el Magisterio de la Iglesia, de acuerdo con una tradición constante, como el sentido moral de los fieles, han afirmado sin ninguna duda que la masturbación es un acto intrínseca y gravemente desordenado». «El uso deliberado de la facultad sexual fuera de las relaciones conyugales normales contradice a su finalidad, sea cual fuere el motivo que lo determine».</blockquote>
+<p class="mute">Cita literal. Catecismo, n. 2352</p></div>
+
+<div class="card"><h3>«Pero si no pasa nada…»</h3>
+<p class="mute" style="margin-top:0">Lo que mucha gente joven piensa, y por qué la Iglesia lo ve distinto. Explicación nuestra.</p>
+<details><summary><b>«Todo el mundo lo hace»</b></summary><p>Que algo sea normal no lo hace bueno. La Iglesia no lo dice por una moda: lo ha enseñado siempre, «de acuerdo con una tradición constante» (n. 2352). Y tú no eres todo el mundo: puedes elegir otra cosa.</p></details>
+<details><summary><b>«No hago daño a nadie»</b></summary><p>Te lo haces a ti. Tu sexualidad está hecha para darte a otra persona por amor, y el Catecismo habla de «la totalidad del don» (n. 2337). Masturbarse te acostumbra a lo contrario: a usar el placer para ti solo. Esa costumbre luego pesa cuando quieres querer de verdad.</p></details>
+<details><summary><b>«Es natural, es un impulso»</b></summary><p>El deseo sí es natural, y es bueno: es parte de ti. La pregunta es quién manda, tú o el impulso. Para la Iglesia, la libertad es saber dirigir ese deseo hacia el amor, no dejarse llevar (n. 2339).</p></details>
+<details><summary><b>«Es solo un momento, no tiene importancia»</b></summary><p>Cada vez cuenta, porque crea un hábito. El propio Catecismo habla de «la fuerza de los hábitos contraídos» (n. 2352). Lo que repites te va formando, para bien o para mal.</p></details>
+</div>
+
+<div class="card"><h3>Explicado en sencillo</h3>
+<p><b>Está hecha para darse.</b> Para la Iglesia, la sexualidad tiene sentido cuando une a dos personas que se aman y se entregan del todo, abiertas a la vida. Masturbarse busca ese placer a solas, separado de esa entrega, y por eso no encaja con lo que la sexualidad es.</p>
+<p><b>Te encierra en ti.</b> En vez de ayudarte a amar, te acostumbra a usar el placer para ti mismo, y puede convertirse en un hábito que manda sobre ti.</p>
+<p style="margin:0"><b>Es cuestión de libertad.</b> El Catecismo lo dice así:</p>
+<blockquote>«La alternativa es clara: o el hombre controla sus pasiones y obtiene la paz, o se deja dominar por ellas y se hace desgraciado».</blockquote>
+<p class="mute">Cita literal. Catecismo, n. 2339. El resto de esta tarjeta es explicación nuestra.</p></div>
+
+<div class="card"><h3>Si te cuesta, no estás solo</h3>
+<blockquote>«El dominio de sí es una obra que dura toda la vida. Nunca se la considerará adquirida de una vez para siempre. Supone un esfuerzo reiterado en todas las edades de la vida (cf Tt 2, 1-6). El esfuerzo requerido puede ser más intenso en ciertas épocas, como cuando se forma la personalidad, durante la infancia y la adolescencia».</blockquote>
+<p class="mute">Cita literal. Catecismo, n. 2342</p>
+<p>Y sobre la culpa, el mismo punto que lo explica añade:</p>
+<blockquote>«ha de tenerse en cuenta la inmadurez afectiva, la fuerza de los hábitos contraídos, el estado de angustia u otros factores psíquicos o sociales que pueden atenuar o tal vez reducir al mínimo la culpabilidad moral».</blockquote>
+<p class="mute">Cita literal. Catecismo, n. 2352</p>
+<p style="margin:0">Dicho en sencillo: caer no te define. Dios no se cansa de perdonar. Si caes, levántate, confiésate y vuelve a empezar, y si es un hábito fuerte, habla con un sacerdote o una persona de confianza.</p></div>
+
+<div class="card"><h3>Cómo luchar</h3>
+<p>El Catecismo propone la castidad, la pureza de intención, la oración y también esto:</p>
+<blockquote>«la pureza de la mirada exterior e interior; [...] la disciplina de los sentidos y la imaginación».</blockquote>
+<p class="mute">Cita literal. Catecismo, n. 2520</p>
+<p style="margin:0">En la práctica: cuida lo que miras, sal del cuarto cuando estés solo con el móvil, reza un momento y usa Ancla cuando llegue la tentación.</p></div>
+
+<p class="mute" style="margin-top:14px">Lee el texto completo en <a href="https://www.vatican.va/archive/catechism_sp/p3s2c2a6_sp.html" target="_blank" rel="noopener">vatican.va</a> (puntos 2331 a 2400).</p>
+</section>
+
 <section class="v" id="install" aria-label="Instalar">
 <header><h1>Ponla en tu iPhone</h1><button class="x" id="close2">Volver</button></header>
 <div class="card"><h3>Icono de la app</h3><p>En Safari, toca el botón de compartir (el cuadrado con la flecha hacia arriba) y elige «Añadir a pantalla de inicio».</p></div>
 <div class="card"><h3>Acceso directo al rescate</h3><p>Abre <a href="#rescate">este enlace al modo rescate</a> y añádelo también a la pantalla de inicio. Al tocarlo irás directo al modo rescate, como haría un widget.</p></div>
 <button class="ghost" id="pEdit">Cambiar mi edad y contexto</button>
-<p class="mute" style="margin-top:14px">Versión 28. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
+<p class="mute" style="margin-top:14px">Versión 30. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
 </section>
 
 <div id="askHold" hidden><div id="askBody"><div id="faq" hidden></div>
@@ -324,7 +367,7 @@ $('no').addEventListener('click',()=>{$('confirm').hidden=true});
 $('yes').addEventListener('click',()=>{start=today();store.set('start',start);$('confirm').hidden=true;renderHome()});
 
 // Actualización automática: si hay una versión más nueva publicada, recarga.
-const APP_V=28;
+const APP_V=30;
 const checkUpdate=()=>{if(!window.fetch)return;fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V=(\d+);/);if(m&&Number(m[1])>APP_V)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(()=>{})};
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 // Perfil: edad aproximada y contexto, solo en este móvil.
@@ -343,6 +386,8 @@ $('pSkip').addEventListener('click',()=>{store.set('perfilVisto',1);goHome()});
 $('pEdit').addEventListener('click',openPerfil);
 $('doorHome').addEventListener('click',()=>show('door'));
 $('close5').addEventListener('click',goHome);
+$('whyHome').addEventListener('click',()=>show('why'));
+$('close6').addEventListener('click',goHome);
 const route=()=>{if(location.hash==='#rescate')openRescue(true)};
 addEventListener('hashchange',route);
 renderHome();if(!store.get('perfilVisto',0)&&location.hash!=='#rescate')openPerfil();else route();
