@@ -97,7 +97,6 @@ a{color:var(--seaL)}
 <button class="big" id="help">Ancla</button>
 <button class="big alt" id="doorHome">Cierra la puerta</button>
 <button class="ghost" id="fotosHome">Mis fotos</button>
-<button class="ghost" id="whyHome">Lo que dice el Catecismo</button>
 <button class="ghost" id="pattHome">Mis momentos difíciles</button>
 <button class="ghost" id="reset">Empezar de nuevo</button>
 <div class="card" id="confirm" hidden><p>¿Empezar de nuevo la cuenta de días desde hoy?</p><button class="big alt" id="yes">Sí, empezar de nuevo</button><button class="ghost" id="no">Cancelar</button></div>
@@ -147,8 +146,7 @@ a{color:var(--seaL)}
 <p class="mute">Si un botón no hace nada, abre Ajustes a mano y entra en Tiempo de uso.</p></details>
 </section>
 
-<section class="v" id="why" aria-label="Lo que dice el Catecismo">
-<header><h1>¿Por qué está mal masturbarse?</h1><button class="x" id="close6">Volver</button></header>
+<div id="whyHold" hidden><div id="whyBody"><h2>¿Por qué está mal masturbarse?</h2>
 <p>La Iglesia no lo dice para hacerte sentir mal, sino porque cree que tu sexualidad está hecha para algo grande: amar y entregarte a otra persona. Aquí tienes lo que dice el Catecismo, con sus palabras, y una explicación nuestra en sencillo.</p>
 
 <div class="card"><h3>Lo que dice el Catecismo</h3>
@@ -185,14 +183,14 @@ a{color:var(--seaL)}
 <p style="margin:0">En la práctica: cuida lo que miras, sal del cuarto cuando estés solo con el móvil, reza un momento y usa Ancla cuando llegue la tentación.</p></div>
 
 <p class="mute" style="margin-top:14px">Lee el texto completo en <a href="https://www.vatican.va/archive/catechism_sp/p3s2c2a6_sp.html" target="_blank" rel="noopener">vatican.va</a> (puntos 2331 a 2400).</p>
-</section>
+</div></div>
 
 <section class="v" id="install" aria-label="Instalar">
 <header><h1>Ponla en tu iPhone</h1><button class="x" id="close2">Volver</button></header>
 <div class="card"><h3>Icono de la app</h3><p>En Safari, toca el botón de compartir (el cuadrado con la flecha hacia arriba) y elige «Añadir a pantalla de inicio».</p></div>
 <div class="card"><h3>Acceso directo al rescate</h3><p>Abre <a href="#rescate">este enlace al modo rescate</a> y añádelo también a la pantalla de inicio. Al tocarlo irás directo al modo rescate, como haría un widget.</p></div>
 <button class="ghost" id="pEdit">Cambiar mi edad y contexto</button>
-<p class="mute" style="margin-top:14px">Versión 30. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
+<p class="mute" style="margin-top:14px">Versión 31. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
 </section>
 
 <div id="askHold" hidden><div id="askBody"><div id="faq" hidden></div>
@@ -265,7 +263,7 @@ const shrink=file=>new Promise((ok,ko)=>{const u=URL.createObjectURL(file),im=ne
 async function addFotos(files){let n=Date.now();for(const f of files){try{const src=await shrink(f);await tx('readwrite',st=>st.put({id:n++,src}))}catch(e){}}await loadFotos();render()}
 loadFotos();
 
-const tabs=[['mira','Fotos'],['escucha','Vídeos'],['pregunta','Preguntas']];
+const tabs=[['mira','Fotos'],['escucha','Vídeos'],['pregunta','Preguntas'],['cec','Catecismo']];
 let vi=Math.min(Number(store.get('vi',0))||0,videos.length-1);
 const vsrc=v=>'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v[2])+'?playsinline=1&rel=0&modestbranding=1&autoplay=1'+(v[3]!=null?'&start='+v[3]:'')+(v[4]!=null?'&end='+v[4]:'');
 let cur='mira',timer=null,reto=null;
@@ -276,6 +274,7 @@ const views={
  mira:()=>`<h2>Recuerda por qué</h2><label class="add">Añadir mis fotos<input type="file" id="pick" accept="image/*" multiple></label><div class="gal" id="gal" style="margin-top:12px">${fotos.map((f,i)=>`<figure><img src="${f.src}" alt="Tu foto ${i+1}"><button class="del" data-del="${f.id}">Quitar</button></figure>`).join('')}${frases.map((f,i)=>`<figure>${art(f,i)}<figcaption>${esc(f[2])}</figcaption></figure>`).join('')}</div><p class="mute" style="margin-top:8px">Tus fotos se guardan solo en este móvil. Ilustraciones bonitas para guardar: <a href="https://www.patite.es" target="_blank" rel="noopener">patite.es</a> y <a href="https://x.com/patite3" target="_blank" rel="noopener">@patite3</a>.</p>`,
  escucha:()=>{const v=videos[vi];return `<div class="stage"><iframe id="player" src="${vsrc(v)}" title="${esc(v[0])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="vnav"><button class="x" id="vprev" aria-label="Anterior">‹</button><div class="vt"><h3>${esc(v[0])}</h3><span class="mute">${esc(v[1])} · ${vi+1} de ${videos.length}</span></div><button class="x" id="vnext" aria-label="Siguiente">›</button></div><div class="chips">${videos.map((w,j)=>`<button class="chip" data-v="${j}" aria-pressed="${j===vi}">${esc(w[3]!=null?'Momento '+(j+1):'Vídeo completo')}</button>`).join('')}</div><a class="mute" href="https://www.youtube.com/watch?v=${encodeURIComponent(v[2])}${v[3]!=null?'&t='+v[3]+'s':''}" target="_blank" rel="noopener">Abrir en YouTube</a>`},
  pregunta:()=>'',
+ cec:()=>'',
  actua:()=>`<h2>Tu reto ahora</h2><div class="card"><h3>${esc(reto[0])}</h3><p style="margin:0">${esc(reto[1])}</p></div><div style="flex:1"></div><button class="big" id="done">Hecho, sigo firme</button><button class="ghost" id="other">Dame otro reto</button>`
 };
 
@@ -284,9 +283,10 @@ function renderHome(){const d=days();$('days').textContent=d;$('dlabel').textCon
 function render(){
  clearInterval(timer);
  $('tabs').innerHTML=tabs.map(([k,l])=>`<button role="tab" data-k="${k}" aria-selected="${k===cur}">${l}</button>`).join('');
- $('askHold').appendChild($('askBody'));
+ $('askHold').appendChild($('askBody'));$('whyHold').appendChild($('whyBody'));
  $('pane').innerHTML=views[cur]();
  if(cur==='pregunta')$('pane').appendChild($('askBody'));
+ if(cur==='cec')$('pane').appendChild($('whyBody'));
  if(cur==='respira')$('go').addEventListener('click',breathe);
  if(cur==='escucha'){const go=k=>{vi=(k+videos.length)%videos.length;store.set('vi',vi);render()};$('vprev').addEventListener('click',()=>go(vi-1));$('vnext').addEventListener('click',()=>go(vi+1));for(const c of document.querySelectorAll('.chip'))c.addEventListener('click',()=>go(Number(c.dataset.v)));}
  if(cur==='mira'){
@@ -367,7 +367,7 @@ $('no').addEventListener('click',()=>{$('confirm').hidden=true});
 $('yes').addEventListener('click',()=>{start=today();store.set('start',start);$('confirm').hidden=true;renderHome()});
 
 // Actualización automática: si hay una versión más nueva publicada, recarga.
-const APP_V=30;
+const APP_V=31;
 const checkUpdate=()=>{if(!window.fetch)return;fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V=(\d+);/);if(m&&Number(m[1])>APP_V)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(()=>{})};
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 // Perfil: edad aproximada y contexto, solo en este móvil.
@@ -386,8 +386,6 @@ $('pSkip').addEventListener('click',()=>{store.set('perfilVisto',1);goHome()});
 $('pEdit').addEventListener('click',openPerfil);
 $('doorHome').addEventListener('click',()=>show('door'));
 $('close5').addEventListener('click',goHome);
-$('whyHome').addEventListener('click',()=>show('why'));
-$('close6').addEventListener('click',goHome);
 const route=()=>{if(location.hash==='#rescate')openRescue(true)};
 addEventListener('hashchange',route);
 renderHome();if(!store.get('perfilVisto',0)&&location.hash!=='#rescate')openPerfil();else route();
