@@ -93,6 +93,7 @@ a{color:var(--seaL)}
 <b id="days">0</b><span id="dlabel">días firme</span>
 </div>
 <button class="big" id="help">Ancla</button>
+<button class="big alt" id="doorHome">Cierra la puerta</button>
 <button class="ghost" id="fotosHome">Mis fotos</button>
 <button class="ghost" id="pattHome">Mis momentos difíciles</button>
 <button class="ghost" id="reset">Empezar de nuevo</button>
@@ -124,12 +125,29 @@ a{color:var(--seaL)}
 <p class="mute" style="margin-top:12px">Se guarda en tu móvil. Solo tu edad aproximada y este contexto se envían junto a tu pregunta cuando usas el chat, nunca tus fotos ni tu registro de momentos.</p>
 </section>
 
+<section class="v" id="door" aria-label="Cierra la puerta">
+<header><h1>Cierra la puerta</h1><button class="x" id="close5">Volver</button></header>
+<p>Ancla no puede bloquear webs, pero tu iPhone sí. Activa su filtro de webs para adultos y pide a otra persona que ponga el código, así no podrás quitarlo tú en un mal momento.</p>
+<a class="big" id="doorGo" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="shortcuts://run-shortcut?name=Ancla%20Tiempo%20de%20uso">Abrir Tiempo de uso</a>
+<details class="card"><summary>Primera vez: prepara el botón (1 minuto)</summary>
+<p>Para que el botón te lleve directo a Ajustes, crea una vez este atajo:</p>
+<ol><li>Abre la app <b>Atajos</b> y toca <b>+</b>.</li><li>Toca <b>Añadir acción</b>, busca <b>Abrir URL</b> y elígela.</li><li>En la URL escribe: <code>prefs:root=SCREEN_TIME</code></li><li>Arriba, pon de nombre exactamente <b>Ancla Tiempo de uso</b> y toca <b>OK</b>.</li></ol>
+<p class="mute">Si el botón no hace nada, abre Ajustes a mano y entra en Tiempo de uso.</p></details>
+<div class="card"><h3>En Ajustes</h3><ol style="margin:0;padding-left:20px">
+<li>Si Tiempo de uso está apagado, actívalo y elige <b>Este es mi iPhone</b>.</li>
+<li>Toca <b>Usar código de Tiempo de uso</b> y deja que lo ponga otra persona. No lo apuntes.</li>
+<li>Entra en <b>Restricciones de contenido y privacidad</b> y actívalo.</li>
+<li>Toca <b>Restricciones de contenido</b> → <b>Contenido web</b> → <b>Limitar sitios web para adultos</b>.</li>
+</ol></div>
+<div class="card"><h3>Pídeselo a alguien de confianza</h3><p id="doorMsg">Hola, estoy intentando dejar de ver pornografía y me ayudaría mucho que pusieras tú el código de Tiempo de uso en mi iPhone, para que yo no lo sepa. Son dos minutos. ¿Me echas una mano?</p><button class="ghost" id="doorCopy">Copiar mensaje</button><p class="mute" id="doorCopied" style="margin:6px 0 0"></p></div>
+</section>
+
 <section class="v" id="install" aria-label="Instalar">
 <header><h1>Ponla en tu iPhone</h1><button class="x" id="close2">Volver</button></header>
 <div class="card"><h3>Icono de la app</h3><p>En Safari, toca el botón de compartir (el cuadrado con la flecha hacia arriba) y elige «Añadir a pantalla de inicio».</p></div>
 <div class="card"><h3>Acceso directo al rescate</h3><p>Abre <a href="#rescate">este enlace al modo rescate</a> y añádelo también a la pantalla de inicio. Al tocarlo irás directo al modo rescate, como haría un widget.</p></div>
 <button class="ghost" id="pEdit">Cambiar mi edad y contexto</button>
-<p class="mute" style="margin-top:14px">Versión 23. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
+<p class="mute" style="margin-top:14px">Versión 24. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
 </section>
 
 <div id="askHold" hidden><div id="askBody"><div id="faq" hidden></div>
@@ -304,7 +322,7 @@ $('no').addEventListener('click',()=>{$('confirm').hidden=true});
 $('yes').addEventListener('click',()=>{start=today();store.set('start',start);$('confirm').hidden=true;renderHome()});
 
 // Actualización automática: si hay una versión más nueva publicada, recarga.
-const APP_V=23;
+const APP_V=24;
 const checkUpdate=()=>{if(!window.fetch)return;fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V=(\d+);/);if(m&&Number(m[1])>APP_V)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(()=>{})};
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 // Perfil: edad aproximada y contexto, solo en este móvil.
@@ -321,6 +339,9 @@ $('pCtx').addEventListener('click',e=>{const v=e.target.dataset&&e.target.datase
 $('pOk').addEventListener('click',()=>{store.set('perfil',pTmp);store.set('perfilVisto',1);goHome()});
 $('pSkip').addEventListener('click',()=>{store.set('perfilVisto',1);goHome()});
 $('pEdit').addEventListener('click',openPerfil);
+$('doorHome').addEventListener('click',()=>show('door'));
+$('close5').addEventListener('click',goHome);
+$('doorCopy').addEventListener('click',()=>{const t=$('doorMsg').textContent,ok=()=>{$('doorCopied').textContent='Copiado. Pégalo en WhatsApp o donde quieras.'};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>{$('doorCopied').textContent='No se ha podido copiar.'});else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.remove()}});
 const route=()=>{if(location.hash==='#rescate')openRescue(true)};
 addEventListener('hashchange',route);
 renderHome();if(!store.get('perfilVisto',0)&&location.hash!=='#rescate')openPerfil();else route();
