@@ -136,8 +136,7 @@ a{color:var(--seaL)}
 <li>En Tiempo de uso, toca <b>Usar código de Tiempo de uso</b> y que escriba un código que tú no veas.</li>
 <li>Si el iPhone pide una cuenta de Apple para recuperar el código, que ponga <b>la suya</b>, nunca la tuya: con la tuya podrías cambiar el código tú mismo.</li>
 <li>Que se lo apunte en un sitio seguro, porque lo necesitará si algún día hay que cambiar algo.</li>
-</ol><a class="big" id="doorGo2" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="shortcuts://run-shortcut?name=Ancla%20Tiempo%20de%20uso">Abrir Tiempo de uso para el código</a>
-<h3 style="margin-top:16px">Pídeselo</h3><p id="doorMsg">Hola, estoy intentando dejar de ver pornografía y me ayudaría mucho que pusieras tú el código de Tiempo de uso en mi iPhone, para que yo no lo sepa. Son dos minutos. ¿Me echas una mano?</p><button class="ghost" id="doorCopy">Copiar mensaje</button><p class="mute" id="doorCopied" style="margin:6px 0 0"></p></div>
+</ol><a class="big" id="doorGo2" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="shortcuts://run-shortcut?name=Ancla%20Tiempo%20de%20uso">Abrir Tiempo de uso para el código</a></div>
 <details class="card"><summary>Primera vez: prepara los botones (1 minuto)</summary>
 <p>Cada botón usa un atajo de la app <b>Atajos</b>. Créalos una vez así: toca <b>+</b>, <b>Añadir acción</b>, busca <b>Abrir URL</b>, escribe la URL y pon el nombre exacto.</p>
 <ol><li>Paso 1: nombre <b>Ancla Filtro</b>, URL <code>prefs:root=SCREEN_TIME&amp;path=CONTENT_PRIVACY</code></li><li>Paso 2: nombre <b>Ancla Tiempo de uso</b>, URL <code>prefs:root=SCREEN_TIME</code></li></ol>
@@ -150,7 +149,7 @@ a{color:var(--seaL)}
 <div class="card"><h3>Icono de la app</h3><p>En Safari, toca el botón de compartir (el cuadrado con la flecha hacia arriba) y elige «Añadir a pantalla de inicio».</p></div>
 <div class="card"><h3>Acceso directo al rescate</h3><p>Abre <a href="#rescate">este enlace al modo rescate</a> y añádelo también a la pantalla de inicio. Al tocarlo irás directo al modo rescate, como haría un widget.</p></div>
 <button class="ghost" id="pEdit">Cambiar mi edad y contexto</button>
-<p class="mute" style="margin-top:14px">Versión 26. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
+<p class="mute" style="margin-top:14px">Versión 27. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
 </section>
 
 <div id="askHold" hidden><div id="askBody"><div id="faq" hidden></div>
@@ -325,7 +324,7 @@ $('no').addEventListener('click',()=>{$('confirm').hidden=true});
 $('yes').addEventListener('click',()=>{start=today();store.set('start',start);$('confirm').hidden=true;renderHome()});
 
 // Actualización automática: si hay una versión más nueva publicada, recarga.
-const APP_V=26;
+const APP_V=27;
 const checkUpdate=()=>{if(!window.fetch)return;fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V=(\d+);/);if(m&&Number(m[1])>APP_V)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(()=>{})};
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 // Perfil: edad aproximada y contexto, solo en este móvil.
@@ -344,7 +343,6 @@ $('pSkip').addEventListener('click',()=>{store.set('perfilVisto',1);goHome()});
 $('pEdit').addEventListener('click',openPerfil);
 $('doorHome').addEventListener('click',()=>show('door'));
 $('close5').addEventListener('click',goHome);
-$('doorCopy').addEventListener('click',()=>{const t=$('doorMsg').textContent,ok=()=>{$('doorCopied').textContent='Copiado. Pégalo en WhatsApp o donde quieras.'};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>{$('doorCopied').textContent='No se ha podido copiar.'});else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.remove()}});
 const route=()=>{if(location.hash==='#rescate')openRescue(true)};
 addEventListener('hashchange',route);
 renderHome();if(!store.get('perfilVisto',0)&&location.hash!=='#rescate')openPerfil();else route();
