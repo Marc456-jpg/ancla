@@ -128,18 +128,21 @@ a{color:var(--seaL)}
 <section class="v" id="door" aria-label="Cierra la puerta">
 <header><h1>Cierra la puerta</h1><button class="x" id="close5">Volver</button></header>
 <p>Ancla no puede bloquear webs, pero tu iPhone sí. Activa su filtro de webs para adultos y pide a otra persona que ponga el código, así no podrás quitarlo tú en un mal momento.</p>
-<a class="big" id="doorGo" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="shortcuts://run-shortcut?name=Ancla%20Tiempo%20de%20uso">Abrir Tiempo de uso</a>
-<details class="card"><summary>Primera vez: prepara el botón (1 minuto)</summary>
-<p>Para que el botón te lleve directo a Ajustes, crea una vez este atajo:</p>
-<ol><li>Abre la app <b>Atajos</b> y toca <b>+</b>.</li><li>Toca <b>Añadir acción</b>, busca <b>Abrir URL</b> y elígela.</li><li>En la URL escribe: <code>prefs:root=SCREEN_TIME</code></li><li>Arriba, pon de nombre exactamente <b>Ancla Tiempo de uso</b> y toca <b>OK</b>.</li></ol>
-<p class="mute">Si el botón no hace nada, abre Ajustes a mano y entra en Tiempo de uso.</p></details>
-<div class="card"><h3>En Ajustes</h3><ol style="margin:0;padding-left:20px">
+<div class="card"><h3>Paso 1: activa el filtro</h3><ol style="margin:0;padding-left:20px">
 <li>Si Tiempo de uso está apagado, actívalo y elige <b>Este es mi iPhone</b>.</li>
-<li>Toca <b>Usar código de Tiempo de uso</b> y deja que lo ponga otra persona. No lo apuntes.</li>
 <li>Entra en <b>Restricciones de contenido y privacidad</b> y actívalo.</li>
 <li>Toca <b>Restricciones de contenido</b> → <b>Contenido web</b> → <b>Limitar sitios web para adultos</b>.</li>
-</ol></div>
-<div class="card"><h3>Pídeselo a alguien de confianza</h3><p id="doorMsg">Hola, estoy intentando dejar de ver pornografía y me ayudaría mucho que pusieras tú el código de Tiempo de uso en mi iPhone, para que yo no lo sepa. Son dos minutos. ¿Me echas una mano?</p><button class="ghost" id="doorCopy">Copiar mensaje</button><p class="mute" id="doorCopied" style="margin:6px 0 0"></p></div>
+</ol><a class="big" id="doorGo" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="shortcuts://run-shortcut?name=Ancla%20Tiempo%20de%20uso">Abrir Tiempo de uso</a></div>
+<div class="card"><h3>Paso 2: que tu amigo ponga el código</h3><p>Dale el móvil a alguien de confianza y que lo haga él:</p><ol style="margin:0;padding-left:20px">
+<li>En Tiempo de uso, toca <b>Usar código de Tiempo de uso</b> y que escriba un código que tú no veas.</li>
+<li>Si el iPhone pide una cuenta de Apple para recuperar el código, que ponga <b>la suya</b>, nunca la tuya: con la tuya podrías cambiar el código tú mismo.</li>
+<li>Que se lo apunte en un sitio seguro, porque lo necesitará si algún día hay que cambiar algo.</li>
+</ol><a class="big" id="doorGo2" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="shortcuts://run-shortcut?name=Ancla%20Tiempo%20de%20uso">Abrir Tiempo de uso para el código</a>
+<h3 style="margin-top:16px">Pídeselo</h3><p id="doorMsg">Hola, estoy intentando dejar de ver pornografía y me ayudaría mucho que pusieras tú el código de Tiempo de uso en mi iPhone, para que yo no lo sepa. Son dos minutos. ¿Me echas una mano?</p><button class="ghost" id="doorCopy">Copiar mensaje</button><p class="mute" id="doorCopied" style="margin:6px 0 0"></p></div>
+<details class="card"><summary>Primera vez: prepara los botones (1 minuto)</summary>
+<p>Para que los botones te lleven directo a Ajustes, crea una vez este atajo:</p>
+<ol><li>Abre la app <b>Atajos</b> y toca <b>+</b>.</li><li>Toca <b>Añadir acción</b>, busca <b>Abrir URL</b> y elígela.</li><li>En la URL escribe: <code>prefs:root=SCREEN_TIME</code></li><li>Arriba, pon de nombre exactamente <b>Ancla Tiempo de uso</b> y toca <b>OK</b>.</li></ol>
+<p class="mute">Si un botón no hace nada, abre Ajustes a mano y entra en Tiempo de uso.</p></details>
 </section>
 
 <section class="v" id="install" aria-label="Instalar">
@@ -147,7 +150,7 @@ a{color:var(--seaL)}
 <div class="card"><h3>Icono de la app</h3><p>En Safari, toca el botón de compartir (el cuadrado con la flecha hacia arriba) y elige «Añadir a pantalla de inicio».</p></div>
 <div class="card"><h3>Acceso directo al rescate</h3><p>Abre <a href="#rescate">este enlace al modo rescate</a> y añádelo también a la pantalla de inicio. Al tocarlo irás directo al modo rescate, como haría un widget.</p></div>
 <button class="ghost" id="pEdit">Cambiar mi edad y contexto</button>
-<p class="mute" style="margin-top:14px">Versión 24. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
+<p class="mute" style="margin-top:14px">Versión 25. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
 </section>
 
 <div id="askHold" hidden><div id="askBody"><div id="faq" hidden></div>
@@ -322,7 +325,7 @@ $('no').addEventListener('click',()=>{$('confirm').hidden=true});
 $('yes').addEventListener('click',()=>{start=today();store.set('start',start);$('confirm').hidden=true;renderHome()});
 
 // Actualización automática: si hay una versión más nueva publicada, recarga.
-const APP_V=24;
+const APP_V=25;
 const checkUpdate=()=>{if(!window.fetch)return;fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V=(\d+);/);if(m&&Number(m[1])>APP_V)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(()=>{})};
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 // Perfil: edad aproximada y contexto, solo en este móvil.
