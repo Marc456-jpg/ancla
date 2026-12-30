@@ -61,6 +61,7 @@ details.card p{margin:10px 0 0}
 .msg.u{background:var(--sea);color:#fff;margin-left:15%}
 .msg.a{background:var(--chip);margin-right:10%}
 .stage{margin:0 -18px;background:#000}
+.stage video{display:block;width:100%;height:min(62vh,130vw);background:#0a2f38;object-fit:contain}
 .stage iframe{display:block;width:100%;height:min(62vh,130vw);border:0}
 .vnav{display:flex;align-items:center;gap:10px;margin:12px 0}
 .vnav .x{flex:none;width:52px;height:52px;padding:0;font-size:28px;line-height:1}
@@ -190,7 +191,7 @@ a{color:var(--seaL)}
 <div class="card"><h3>Icono de la app</h3><p>En Safari, toca el botón de compartir (el cuadrado con la flecha hacia arriba) y elige «Añadir a pantalla de inicio».</p></div>
 <div class="card"><h3>Acceso directo al rescate</h3><p>Abre <a href="#rescate">este enlace al modo rescate</a> y añádelo también a la pantalla de inicio. Al tocarlo irás directo al modo rescate, como haría un widget.</p></div>
 <button class="ghost" id="pEdit">Cambiar mi edad y contexto</button>
-<p class="mute" style="margin-top:14px">Versión 31. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
+<p class="mute" style="margin-top:14px">Versión 32. Cada vez que cambiemos algo, lo verás al abrirla sin reinstalar nada.</p>
 </section>
 
 <div id="askHold" hidden><div id="askBody"><div id="faq" hidden></div>
@@ -238,6 +239,8 @@ const videos=[
  ['Momento 5 · 39:20 a 40:20','Rafa Lafuente · Cuando el sexo ya no vale nada','hfu28_7FBzk',2360,2420],
  ['Momento 6 · 40:20 a 40:40','Rafa Lafuente · Cuando el sexo ya no vale nada','hfu28_7FBzk',2420,2440],
  ['Cuando el sexo ya no vale nada','Rafa Lafuente','hfu28_7FBzk'],
+ // Vídeo propio: {src, poster, chip}. Al cambiar el archivo, sube el número de ?v= para saltar la caché.
+ ['¿Castidad?','Vídeo de Ancla · prueba',{src:'videos/castidad.mp4?v=1',poster:'videos/castidad.jpg?v=1',chip:'Castidad'}],
 ];
 
 const art=([a,b],i)=>`<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="300" height="400" fill="url(#g${i})"/><circle cx="${80+i*45}" cy="${120-i*10}" r="44" fill="#fff" opacity=".45"/><path d="M0 250 Q80 210 150 240 T300 228 V400 H0Z" fill="${b}" opacity=".5"/><path d="M0 290 Q90 260 170 285 T300 275 V400 H0Z" fill="${b}" opacity=".8"/></svg>`;
@@ -272,13 +275,13 @@ const pick=()=>retos[Math.floor(Math.random()*retos.length)];
 const views={
  respira:()=>`<h2>Respira conmigo</h2><p>Inhala cuando crezca, exhala cuando se encoja. Un minuto basta para bajar el impulso.</p><div class="breath"><div class="orb" id="orb">Listo</div></div><button class="big" id="go">Empezar 1 minuto</button>`,
  mira:()=>`<h2>Recuerda por qué</h2><label class="add">Añadir mis fotos<input type="file" id="pick" accept="image/*" multiple></label><div class="gal" id="gal" style="margin-top:12px">${fotos.map((f,i)=>`<figure><img src="${f.src}" alt="Tu foto ${i+1}"><button class="del" data-del="${f.id}">Quitar</button></figure>`).join('')}${frases.map((f,i)=>`<figure>${art(f,i)}<figcaption>${esc(f[2])}</figcaption></figure>`).join('')}</div><p class="mute" style="margin-top:8px">Tus fotos se guardan solo en este móvil. Ilustraciones bonitas para guardar: <a href="https://www.patite.es" target="_blank" rel="noopener">patite.es</a> y <a href="https://x.com/patite3" target="_blank" rel="noopener">@patite3</a>.</p>`,
- escucha:()=>{const v=videos[vi];return `<div class="stage"><iframe id="player" src="${vsrc(v)}" title="${esc(v[0])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="vnav"><button class="x" id="vprev" aria-label="Anterior">‹</button><div class="vt"><h3>${esc(v[0])}</h3><span class="mute">${esc(v[1])} · ${vi+1} de ${videos.length}</span></div><button class="x" id="vnext" aria-label="Siguiente">›</button></div><div class="chips">${videos.map((w,j)=>`<button class="chip" data-v="${j}" aria-pressed="${j===vi}">${esc(w[3]!=null?'Momento '+(j+1):'Vídeo completo')}</button>`).join('')}</div><a class="mute" href="https://www.youtube.com/watch?v=${encodeURIComponent(v[2])}${v[3]!=null?'&t='+v[3]+'s':''}" target="_blank" rel="noopener">Abrir en YouTube</a>`},
+ escucha:()=>{const v=videos[vi],own=v[2].src?v[2]:null;return `<div class="stage">${own?`<video id="player" src="${own.src}" poster="${own.poster}" title="${esc(v[0])}" controls playsinline autoplay preload="metadata"></video>`:`<iframe id="player" src="${vsrc(v)}" title="${esc(v[0])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}</div><div class="vnav"><button class="x" id="vprev" aria-label="Anterior">‹</button><div class="vt"><h3>${esc(v[0])}</h3><span class="mute">${esc(v[1])} · ${vi+1} de ${videos.length}</span></div><button class="x" id="vnext" aria-label="Siguiente">›</button></div><div class="chips">${videos.map((w,j)=>`<button class="chip" data-v="${j}" aria-pressed="${j===vi}">${esc(w[2].chip||(w[3]!=null?'Momento '+(j+1):'Vídeo completo'))}</button>`).join('')}</div>${own?'':`<a class="mute" href="https://www.youtube.com/watch?v=${encodeURIComponent(v[2])}${v[3]!=null?'&t='+v[3]+'s':''}" target="_blank" rel="noopener">Abrir en YouTube</a>`}`},
  pregunta:()=>'',
  cec:()=>'',
  actua:()=>`<h2>Tu reto ahora</h2><div class="card"><h3>${esc(reto[0])}</h3><p style="margin:0">${esc(reto[1])}</p></div><div style="flex:1"></div><button class="big" id="done">Hecho, sigo firme</button><button class="ghost" id="other">Dame otro reto</button>`
 };
 
-function show(id){for(const s of document.querySelectorAll('.v'))s.classList.toggle('on',s.id===id);scrollTo(0,0)}
+function show(id){for(const s of document.querySelectorAll('.v'))s.classList.toggle('on',s.id===id);if(id!=='rescue')document.querySelector('video')?.pause();scrollTo(0,0)}
 function renderHome(){const d=days();$('days').textContent=d;$('dlabel').textContent=d===1?'día firme':'días firme'}
 function render(){
  clearInterval(timer);
@@ -367,7 +370,7 @@ $('no').addEventListener('click',()=>{$('confirm').hidden=true});
 $('yes').addEventListener('click',()=>{start=today();store.set('start',start);$('confirm').hidden=true;renderHome()});
 
 // Actualización automática: si hay una versión más nueva publicada, recarga.
-const APP_V=31;
+const APP_V=32;
 const checkUpdate=()=>{if(!window.fetch)return;fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V=(\d+);/);if(m&&Number(m[1])>APP_V)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(()=>{})};
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 // Perfil: edad aproximada y contexto, solo en este móvil.
